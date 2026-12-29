@@ -1,0 +1,214 @@
+---
+import { Image } from 'astro:assets';
+import graduation from '../assets/images/graduation-uagrm.jpg';
+---
+
+<section class="container" id="education" aria-labelledby="education-title" tabindex="-1">
+  <h2 id="education-title">Education</h2>
+
+  <article>
+    <h3>Santa Fe College</h3>
+    <p class="degree">Associate in Science in Programming and Analysis</p>
+    <p>Gainesville, Florida | Expected <time datetime="2027-05">May 2027</time></p>
+    <ul>
+      <li>Institutional GPA: <strong>4.00/4.00</strong></li>
+      <li>Honors Program</li>
+      <li>Dean's List — Four academic terms</li>
+    </ul>
+    <details>
+      <summary>View relevant coursework</summary>
+      <dl>
+        <dt>Programming Fundamentals</dt>
+        <dd>Python, C++, algorithms and programming logic.</dd>
+        <dt>Object-Oriented Programming I &amp; II</dt>
+        <dd>C# and object-oriented application development.</dd>
+        <dt>Database Management Systems</dt>
+        <dd>MySQL, SQL queries and relational database design.</dd>
+        <dt>Web and Internet Programming</dt>
+        <dd>HTML5, CSS3, JavaScript, responsive design and DOM manipulation.</dd>
+        <dt>Secure Software Development</dt>
+        <dd>Secure coding principles and software security.</dd>
+        <dt>Statistics</dt>
+        <dd>Probability distributions, confidence intervals and hypothesis testing.</dd>
+      </dl>
+    </details>
+  </article>
+
+  <article class="university">
+    <div>
+      <h3>Gabriel René Moreno Autonomous University</h3>
+      <p class="degree">Bachelor of Science in Industrial Engineering (U.S. equivalency)</p>
+      <p>Santa Cruz, Bolivia | <time datetime="2023-08">August 2023</time></p>
+      <ul>
+        <li>Academic Excellence Award — Ranked first among eighth-semester Industrial Engineering students.</li>
+        <li>Undergraduate Capstone: Proposed fall protection systems for three sugar warehouses at San Aurelio.</li>
+      </ul>
+      <details>
+        <summary>View relevant coursework</summary>
+        <dl>
+          <dt>Operations Research I &amp; II</dt>
+          <dd>Linear programming, optimization, transportation models and Markov chains.</dd>
+          <dt>Production Planning and Control I &amp; II</dt>
+          <dd>Demand forecasting, aggregate planning and inventory management.</dd>
+          <dt>Probability and Mathematical Statistics</dt>
+          <dd>Probability models, statistical inference and regression analysis.</dd>
+          <dt>Quality Control</dt>
+          <dd>Statistical quality control and process monitoring.</dd>
+          <dt>Engineering Finance and Project Evaluation</dt>
+          <dd>Financial analysis, economic feasibility and investment evaluation.</dd>
+          <dt>Applied Mathematics</dt>
+          <dd>Calculus I and II, algebra and differential equations.</dd>
+        </dl>
+      </details>
+    </div>
+    <Image
+      src={graduation}
+      alt="Cristhian Lorentzen wearing his graduation medal and holding his Industrial Engineering diploma beside the university flag."
+      format="webp"
+      widths={[192, 240, 288, 384, 480, 576, 864]}
+      sizes="(min-width: 56rem) min(24vw, 18rem), 15rem"
+      loading="lazy"
+    />
+  </article>
+
+  <h3>Professional Training</h3>
+  <dl class="training">
+    <dt>Occupational Safety, Health and Well-being</dt>
+    <dd>UAGRM | 360 academic hours | 2023</dd>
+    <dt>Microsoft Power BI</dt>
+    <dd>UAGRM | 15 academic hours | 2022</dd>
+    <dt>Microsoft Excel — Basic to Advanced</dt>
+    <dd>UAGRM | 36 academic hours | 2022</dd>
+  </dl>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(2rem, 4vw, 4rem);
+    color: var(--color-secondary);
+    font-size: clamp(1rem, 1.25vw, 1.1875rem);
+    line-height: 1.6;
+  }
+
+  h2, h3, p, dd {
+    margin: 0;
+  }
+
+  h2, h3, dt, .degree {
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+
+  h2 {
+    margin-bottom: 1em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font: 750 clamp(1.875rem, 3vw, 2.75rem) / 1.15 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  h3 {
+    font: 750 clamp(1.375rem, 2vw, 1.875rem) / 1.25 var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  article {
+    padding-bottom: 1.75em;
+    margin-bottom: 1.75em;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .degree {
+    margin-top: 0.4em;
+    font-weight: 600;
+  }
+
+  .degree + p {
+    font-size: 0.9375em;
+    text-wrap: balance;
+  }
+
+  ul {
+    max-width: 72ch;
+    padding-inline-start: 1.2em;
+    margin-block: 0.9em 0.5em;
+  }
+
+  li + li {
+    margin-top: 0.35em;
+  }
+
+  strong, summary {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  summary {
+    width: fit-content;
+    padding-block: 0.65em;
+    cursor: pointer;
+    font-size: 0.9375em;
+  }
+
+  summary:hover {
+    text-decoration: underline;
+  }
+
+  dl {
+    display: grid;
+    max-width: 92ch;
+    margin: 0.5em 0 0;
+    font-size: 0.9375em;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd + dt {
+    margin-top: 0.85em;
+  }
+
+  .training {
+    margin-top: 1em;
+  }
+
+  .university {
+    display: grid;
+    align-items: start;
+    gap: 1rem 4%;
+  }
+
+  img {
+    justify-self: center;
+    width: min(100%, 15rem);
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+  }
+
+  @media (min-width: 44rem) {
+    dl {
+      grid-template-columns: 2fr 3fr;
+      gap: 0.85em 1.5em;
+    }
+
+    dd + dt {
+      margin-top: 0;
+    }
+
+    .training {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .university {
+      grid-template-columns: minmax(0, 1fr) min(24vw, 18rem);
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+</style>

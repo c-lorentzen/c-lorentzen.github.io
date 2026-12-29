@@ -1,0 +1,118 @@
+<section class="container" aria-labelledby="skills-title">
+  <h2 id="skills-title">Technical Skills</h2>
+  <div class="grid">
+    <div>
+      <h3>Programming &amp; Software Development</h3>
+      <ul>
+        <li>Python</li>
+        <li>C++, C#, Java (academic experience)</li>
+        <li>Object-oriented programming</li>
+        <li>Modular software architecture</li>
+        <li>Unit testing and debugging</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Data Analytics &amp; Statistics</h3>
+      <ul>
+        <li>pandas, NumPy, SciPy, Matplotlib</li>
+        <li>Exploratory data analysis</li>
+        <li>Statistical inference and hypothesis testing</li>
+        <li>Data visualization</li>
+        <li>Mathematical modeling</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Databases &amp; Data Engineering</h3>
+      <ul>
+        <li>SQL and MySQL</li>
+        <li>Relational database design</li>
+        <li>Data ingestion and transformation</li>
+        <li>Data validation and aggregation</li>
+        <li>ETL pipelines</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Web Development</h3>
+      <ul>
+        <li>HTML5, CSS3, JavaScript</li>
+        <li>Astro and TypeScript fundamentals</li>
+        <li>Responsive web design</li>
+        <li>DOM manipulation</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Industrial Engineering</h3>
+      <ul>
+        <li>Production planning and control</li>
+        <li>Operations research</li>
+        <li>Root cause analysis</li>
+        <li>Operational risk assessment</li>
+        <li>Occupational health and safety</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tools &amp; Platforms</h3>
+      <ul>
+        <li>Git and GitHub</li>
+        <li>Visual Studio Code</li>
+        <li>MySQL Workbench</li>
+        <li>Microsoft Excel</li>
+        <li>ISOKEY and TR4</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-top: 1px solid var(--color-border);
+  }
+
+  h2 {
+    margin: 0 0 0.8em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font: 750 clamp(1.875rem, 3vw, 2.75rem) / 1.15 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .grid > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+  }
+
+  h3 {
+    margin: 0;
+    font: 750 clamp(1.25rem, 1.55vw, 1.5rem) / 1.25 var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  ul {
+    margin: 0;
+    padding-inline-start: 1.2em;
+    color: var(--color-secondary);
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  li::marker {
+    color: var(--color-accent);
+  }
+
+  li + li {
+    margin-top: 0.25em;
+  }
+</style>

@@ -1,7 +1,6 @@
 ---
 import Monogram from './Monogram.astro';
 
-const upcoming = ['Education', 'Contact'];
 ---
 
 <header>
@@ -19,9 +18,8 @@ const upcoming = ['Education', 'Contact'];
       <li><a href="/#about">About</a></li>
       <li><span role="link" aria-disabled="true" title="Coming soon">Projects</span></li>
       <li><a href="/#experience">Experience</a></li>
-      {upcoming.map((label) => (
-        <li><span role="link" aria-disabled="true" title="Coming soon">{label}</span></li>
-      ))}
+      <li><a href="/#education">Education</a></li>
+      <li><span role="link" aria-disabled="true" title="Coming soon">Contact</span></li>
       <li><button class="button" disabled title="Résumé coming soon">Résumé</button></li>
     </ul>
   </nav>
