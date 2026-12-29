@@ -1,0 +1,193 @@
+---
+import Monogram from './Monogram.astro';
+
+const upcoming = ['About', 'Projects', 'Experience', 'Education', 'Contact'];
+---
+
+<header>
+  <nav class="container" aria-label="Primary">
+    <a class="brand" href="/" aria-label="Cristhian Lorentzen home"><Monogram /></a>
+    <button class="toggle" type="button" aria-label="Navigation menu"
+      aria-controls="navigation" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path class="bars" d="M2 5h20M2 12h20M2 19h20" />
+        <path class="close" d="M4 4l16 16M20 4L4 20" />
+      </svg>
+    </button>
+    <ul id="navigation">
+      <li><a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a></li>
+      {upcoming.map((label) => (
+        <li><span role="link" aria-disabled="true" title="Coming soon">{label}</span></li>
+      ))}
+      <li><button class="button" disabled title="Résumé coming soon">Résumé</button></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.toggle');
+  if (toggle) {
+    toggle.hidden = false;
+    const nav = toggle.closest('nav')!;
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const menu = nav.querySelector('ul')!;
+    const close = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.scrollTop = 0;
+    };
+
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())));
+    nav.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        close();
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (!isOpen() || !(event.target instanceof Element)) return;
+      if (event.target.closest('a') || (!menu.contains(event.target) && !toggle.contains(event.target))) {
+        close();
+        if (document.activeElement === document.body) toggle.focus({ preventScroll: true });
+      }
+    });
+    nav.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) close();
+    });
+    matchMedia('(min-width: 60rem)').addEventListener('change', close);
+  }
+</script>
+
+<style>
+  header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  nav, .brand, .toggle:not([hidden]), ul {
+    display: flex;
+    align-items: center;
+  }
+
+  nav {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    min-block-size: var(--header-height);
+  }
+
+  .brand {
+    width: 2.75rem;
+    min-height: 44px;
+    color: var(--color-text);
+  }
+
+  .toggle {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  [aria-expanded='false'] .close, [aria-expanded='true'] .bars {
+    display: none;
+  }
+
+  ul {
+    flex-direction: column;
+    align-items: stretch;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text);
+    font-size: clamp(0.9375rem, 1.1vw, 1rem);
+    font-weight: 600;
+  }
+
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .button {
+    padding: 0.55em 1.15em;
+    color: var(--color-secondary);
+    border-color: currentColor;
+  }
+
+  [aria-disabled] {
+    color: var(--color-secondary);
+    font-weight: 400;
+  }
+
+  ul a[aria-current], ul a:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.55em;
+  }
+
+  @media (width < 60rem) {
+    .toggle:not([hidden])[aria-expanded='false'] + ul {
+      display: none;
+    }
+
+    ul {
+      width: 100%;
+      max-height: calc(100dvh - var(--header-height) - 1rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0.625rem;
+    }
+
+    .toggle:not([hidden]) + ul {
+      position: absolute;
+      inset-block-start: calc(100% + 0.375rem);
+      inset-inline-end: 0;
+      max-width: 20rem;
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      background: white;
+      box-shadow: 0 10px 30px rgb(15 23 42 / 12%);
+    }
+
+    li > :is(a, span) {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.875rem;
+    }
+
+    ul a[aria-current] {
+      background: #eff6ff;
+      border-radius: 0.375rem;
+      text-decoration: none;
+    }
+
+    .button {
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    nav {
+      min-block-size: max(4.5rem, var(--header-height));
+    }
+
+    .toggle:not([hidden]) {
+      display: none;
+    }
+
+    ul {
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(1.5rem, 2.35vw, 2.25rem);
+    }
+  }
+</style>

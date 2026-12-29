@@ -1,7 +1,7 @@
 # Cristhian Lorentzen
 
 Professional portfolio for industrial engineering, data analytics, and software development.
-The temporary homepage displays only the name and professional focus.
+The homepage includes navigation and a hero with a temporary CL portrait placeholder.
 
 ## Local development
 

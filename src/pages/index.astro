@@ -1,38 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const tagline = 'Industrial Engineer | Data Analytics | Software Development';
+import Hero from '../components/Hero.astro';
 ---
 
-<BaseLayout title="Cristhian Lorentzen" description={tagline}>
-  <header>
-    <h1>Cristhian Lorentzen</h1>
-    <p>{tagline}</p>
-  </header>
+<BaseLayout
+  title="Cristhian Lorentzen"
+  description="Industrial Engineer | Data Analytics | Software Development"
+>
+  <Hero />
 </BaseLayout>
-
-<style>
-  header {
-    display: grid;
-    align-content: center;
-    gap: var(--space);
-    min-block-size: 100vh;
-    min-block-size: 100svh;
-    padding-block: var(--gutter);
-    text-align: center;
-    text-wrap: balance;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(2.25rem, 1.25rem + 4vw, 7rem);
-    line-height: 1.1;
-    letter-spacing: -0.045em;
-  }
-
-  p {
-    margin: 0;
-    color: var(--color-secondary);
-    font-size: clamp(1rem, 0.8rem + 1vw, 2rem);
-  }
-</style>

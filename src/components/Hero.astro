@@ -1,0 +1,201 @@
+---
+import Monogram from './Monogram.astro';
+---
+
+<section aria-labelledby="name">
+  <div class="container">
+    <div class="intro">
+      <h1 id="name">Cristhian<br /> Lorentzen</h1>
+      <p class="roles">
+        <span>Industrial Engineer</span> <b>|</b> <span>Data Analytics</span>
+        <b>|</b> <span>Software Development</span>
+      </p>
+      <p class="statement">
+        I started by automating production orders in Bolivia. Today, I want to build
+        software that helps engineers decide what to produce and how much.
+      </p>
+      <div class="actions">
+        <button class="button primary" disabled title="Projects coming soon">
+          View Projects
+          <svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12h17m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+        <button class="button secondary" disabled title="Contact information coming soon">Get in Touch</button>
+      </div>
+    </div>
+    <div class="portrait" aria-hidden="true">
+      <svg class="drawing" viewBox="0 0 544 424" fill="none" stroke="currentColor">
+        <defs>
+          <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+            <path d="M0 7L7 0" />
+          </pattern>
+          <path id="cross" d="M-8 0H8M0-8V8" stroke-width="1.5" />
+        </defs>
+        <path opacity=".42" d="M0 20H544M0 404H544M20 0V424M524 0V424" />
+        <g opacity=".8">
+          <use href="#cross" x="20" y="20" />
+          <use href="#cross" x="524" y="20" />
+          <use href="#cross" x="20" y="404" />
+          <use href="#cross" x="524" y="404" />
+        </g>
+        <path fill="url(#hatch)" stroke="none" opacity=".6"
+          d="M36 2h87v13H36zM421 409h87v13h-87z" />
+      </svg>
+      <div class="initials"><Monogram /></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    display: grid;
+    align-items: center;
+    row-gap: 1.75rem;
+    padding-block: clamp(2rem, 3.4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    container-type: inline-size;
+  }
+
+  h1, p {
+    margin: 0;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.625rem, 13.5vw, 3.75rem);
+    font-weight: 750;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .roles {
+    margin-block: 1.1em 0.85em;
+    font-size: clamp(1rem, 3.1cqi, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .roles span {
+    display: inline-block;
+  }
+
+  .roles b {
+    color: var(--color-secondary);
+    opacity: 0.65;
+    font-weight: 400;
+  }
+
+  .statement {
+    max-inline-size: 57ch;
+    font-size: clamp(1rem, 1.25vw, 1.1875rem);
+    line-height: 1.6;
+    color: var(--color-secondary);
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+    margin-top: 1.45em;
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  }
+
+  .portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: min(100%, 23rem);
+    aspect-ratio: 544 / 424;
+  }
+
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: -7% -4%;
+    background-image:
+      linear-gradient(to right, var(--color-accent) 1px, transparent 1px),
+      linear-gradient(var(--color-accent) 1px, transparent 1px);
+    background-size: 4.1667% 5%;
+    mask-image: linear-gradient(to right, transparent, black 12% 88%, transparent),
+                linear-gradient(transparent, black 14% 86%, transparent);
+    mask-composite: intersect;
+    opacity: 0.15;
+  }
+
+  .drawing {
+    position: absolute;
+    width: 100%;
+    color: var(--color-accent);
+  }
+
+  .initials {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 88.235%;
+    aspect-ratio: 4 / 3;
+    background: #eceef1;
+    border: 1px solid var(--color-border);
+  }
+
+  .initials :global(svg) {
+    width: 17%;
+    opacity: 0.42;
+  }
+
+  @container (width < 30rem) {
+    .roles b:last-of-type {
+      display: none;
+    }
+
+    .roles span:last-child {
+      display: block;
+    }
+  }
+
+  @container (width < 18.5rem) {
+    .roles b {
+      display: none;
+    }
+
+    .roles span {
+      display: block;
+    }
+  }
+
+  @container (width < 22rem) {
+    .actions .button {
+      padding-inline: 0.9em;
+    }
+  }
+
+  @container (width < 18.5rem) {
+    .actions .button {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 42rem) {
+    .container {
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+    }
+
+    .intro {
+      padding-inline-end: min(2.5vw, 2.5rem);
+    }
+
+    h1 {
+      font-size: clamp(3.75rem, 7.8vw, 6.375rem);
+    }
+
+    .portrait {
+      width: 100%;
+    }
+  }
+</style>
