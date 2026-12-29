@@ -1,0 +1,96 @@
+<section class="container" aria-labelledby="recognition-title">
+  <h2 id="recognition-title">Academic Recognition &amp; Scholarships</h2>
+  <div>
+    <h3>Academic Distinctions</h3>
+    <article>
+      <h4>Academic Excellence Award</h4>
+      <p>Gabriel René Moreno Autonomous University | 2022</p>
+      <p>Ranked first among eighth-semester Industrial Engineering students.</p>
+    </article>
+    <article>
+      <h4>Honors Program</h4>
+      <p>Santa Fe College | 2026–Present</p>
+      <p>Completed Honors projects in statistical analysis and mathematical modeling using Python and MySQL.</p>
+    </article>
+    <article>
+      <h4>Dean's List</h4>
+      <p>Santa Fe College | Four academic terms</p>
+      <p>Summer 2025, Fall 2025, Spring 2026 and Fall 2026.</p>
+    </article>
+  </div>
+  <div>
+    <h3>Scholarships</h3>
+    <article>
+      <h4>Walter Tarr Scholarship</h4>
+      <p>Cooperative Living Organization | 2026–2027</p>
+      <p>Recognized for exemplifying cooperative living, responsibility, and scholarship.</p>
+    </article>
+    <article>
+      <h4>Career and Technical Education (CTE) Scholarship</h4>
+      <p>Santa Fe College | Summer 2026 and 2026–2027</p>
+      <p>Awarded tuition assistance toward the A.S. in Programming and Analysis.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-top: 1px solid var(--color-border);
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+  }
+
+  h2, h3, h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font-size: clamp(1.875rem, 3vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  h3 {
+    color: var(--color-accent);
+    font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+  }
+
+  article {
+    margin-top: 1em;
+    padding-top: 1em;
+    border-top: 1px solid var(--color-border);
+  }
+
+  h4 {
+    font-size: 1.125em;
+  }
+
+  p {
+    margin: 0.45em 0 0;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  h4 + p {
+    color: var(--color-secondary);
+    font-size: 0.9375em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 48rem) {
+    section {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
