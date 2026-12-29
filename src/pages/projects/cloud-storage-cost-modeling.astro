@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+
+const repo = 'https://github.com/c-lorentzen/cloud-storage-cost-modeling';
+const docs = repo + '/blob/main/docs/';
+const figures = '/projects/cloud-storage-cost-modeling/';
+---
+
+<BaseLayout
+  title="Cloud Storage Cost Modeling | Cristhian Lorentzen"
+  description="A Python and MySQL comparison of Cloudflare R2 storage costs, monthly break-even thresholds and 36-month totals under three hypothetical retrieval scenarios."
+>
+  <article class="container">
+    <a href="/#projects">← Back to projects</a>
+    <h1>Cloud Storage Cost Modeling</h1>
+    <strong>Engineering Economics &amp; Quantitative Decision Support</strong>
+    <p>Completed · Fall 2026 · College Algebra Honors Contract, Santa Fe College</p>
+
+    <p class="lead">
+      Would a lower storage rate offset retrieval and request charges as a business grows?
+      I modeled two Cloudflare R2 storage classes in Python and MySQL. <strong>Standard cost less over 36 months in all three scenarios.</strong>
+    </p>
+    <p>
+      The hypothetical business starts with 500 GB and adds 5% each month.
+      I held monthly operations at 100,000 Class A and 1 million Class B requests
+      and varied the share of stored data retrieved each month.
+    </p>
+    <nav aria-label="Cloud storage project resources">
+      <a class="button primary" href={repo}>GitHub repository</a>
+      <a href={docs + 'methodology.md'}>Methodology</a>
+      <a href={docs + 'architecture.md'}>Architecture</a>
+      <a href={docs + 'runbook.md'}>Runbook</a>
+      <a href={repo + '/tree/main/tests'}>Tests</a>
+      <a href={repo + '/tree/main/sql'}>SQL</a>
+    </nav>
+
+    <ProjectFigure src={figures + 'composite_monthly_costs.png'} width={2669} height={1468}
+      alt="Monthly costs over 36 months. Only the 5% retrieval curve crosses below Standard.">
+      By month 36, storage reaches 2,895.91 GB. That month’s bill is $43.29 for
+      Standard and $40.31 for Infrequent Access (IA) at 5% retrieval.
+    </ProjectFigure>
+
+    <h2>What the business would pay over three years</h2>
+    <table>
+      <caption>Modeled costs in USD for billing months 1–36</caption>
+      <thead>
+        <tr>
+          <th scope="col">Monthly retrieval</th>
+          <th scope="col">Standard</th>
+          <th scope="col">IA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Low Access · 5%</th><td>$749.31</td><td>$884.70</td></tr>
+        <tr><th scope="row">Moderate Access · 25%</th><td>$749.31</td><td>$985.33</td></tr>
+        <tr><th scope="row">High Access · 75%</th><td>$749.31</td><td>$1,236.90</td></tr>
+      </tbody>
+    </table>
+    <p>
+      At 5% retrieval, IA first has a lower monthly bill in <strong>month 31</strong>.
+      Six lower bills do not offset the first 30 months of higher charges.
+      Choosing IA from the start still costs <strong>$135.39 more</strong> through month 36.
+    </p>
+
+    <h2>Finding the monthly break-even point</h2>
+    <p>
+      I compounded storage by multiplying each month’s volume by 1.05.
+      Standard’s storage charge is zero through 10 GB and applies only to the excess.
+      I combined each class’s storage, retrieval and operation charges into a monthly
+      cost function, then substituted the growing volume to project bills over time.
+    </p>
+    <p>
+      To find the break-even volume, I set the two monthly costs equal above
+      Standard’s free allowance. At 75% retrieval, IA’s combined cost rises faster
+      than Standard’s, so there is no crossover.
+    </p>
+    <ProjectFigure src={figures + 'break_even_points.png'} width={2669} height={1468}
+      alt="Monthly cost lines intersect at 2,233.33 GB for Low Access and 4,020.00 GB for Moderate Access.">
+      The break-even volume rises from 2,233.33 GB at 5% retrieval to 4,020.00 GB at 25%.
+    </ProjectFigure>
+    <p>
+      I used logarithms to solve for the time it takes storage to reach each threshold,
+      then identified the first whole billing month when IA is strictly cheaper.
+      The <a href={docs + 'methodology.md'}>mathematical methodology</a> gives the full derivation.
+    </p>
+    <ProjectFigure src={figures + 'break_even_times.png'} width={2669} height={1468}
+      alt="Low Access reaches break-even within the projection. Moderate Access crosses beyond month 36.">
+      Low Access crosses at 30.675085 months and Moderate Access at 42.722322 months.
+      The first cheaper Moderate Access bill in month 43 is an extrapolation beyond the 36-month horizon.
+    </ProjectFigure>
+
+    <h2>From CSV inputs to reproducible projections</h2>
+    <p>
+      Python validates the pricing and scenario CSVs and loads them into MySQL
+      using parameterized SQL. The projection engine reads both tables and uses
+      Python’s <code>Decimal</code> to round each charge to six decimal places before
+      summing. A single transaction writes the projections and rolls back on failure.
+    </p>
+    <ProjectFigure src={figures + 'project_workflow.png'} width={2560} height={1664}
+      alt="Workflow from CSV validation and MySQL ingestion through projection, verification, SQL analysis and plotting.">
+      A read-only check recomputes projections from database inputs and compares
+      keys and values before analysis. SQL queries compare pricing side by side
+      and total months 1–36 by scenario and storage class. Matplotlib generates
+      six reproducible analytical figures.
+    </ProjectFigure>
+    <p>
+      The three relational tables contain 28 documented columns. Each monthly
+      projection references one business scenario and one storage pricing row through
+      foreign keys. A composite key of scenario, storage class and month prevents
+      duplicate projections.
+      Three scenarios and two classes produce six series, each with a starting
+      balance and 36 billing months.
+    </p>
+    <ProjectFigure src={figures + 'database_erd.png'} width={2560} height={1728}
+      alt="Database diagram linking business_scenarios and storage_pricing to monthly_projections through foreign keys.">
+      Of 222 validated records, 216 count toward bills. The six month-zero
+      baselines establish initial conditions and are excluded from totals.
+    </ProjectFigure>
+
+    <h2>How I verified the results</h2>
+    <p>
+      After the original honors project, I added financial regression tests,
+      documented the workflow and verified the live database integration.
+    </p>
+    <ul>
+      <li><strong>40 automated tests</strong> passed in each of three environments.
+        The offline unittest suite covers financial results, ingestion, consistency,
+        mocked transactions and figure generation.</li>
+      <li><strong>1,554 numerical comparisons</strong> found zero discrepancies at stored precision.</li>
+      <li>In separate live MySQL checks, <strong>14 integrity probes</strong> and <strong>three rollback scenarios</strong> passed.
+        I ran these checks with temporary scripts outside the 40-test suite.</li>
+    </ul>
+
+    <h2>Assumptions and limitations</h2>
+    <p>
+      The pricing snapshot may differ from current Cloudflare rates. The hypothetical
+      scenarios hold growth, retrieval shares and request counts constant. They compare
+      fixed storage choices and exclude migration strategies, migration costs, taxes
+      and early-deletion charges. The figures describe modeled expenses only.
+    </p>
+    <p>
+      Fresh dependency installation used cached wheels. External package-index
+      availability remains unverified.
+    </p>
+
+    <h2>Engineering and software skills</h2>
+    <p>
+      I applied industrial engineering and data analytics to compare costs,
+      data engineering to validate and store projections, and software development
+      practices to test the Python model and track changes in Git.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    max-width: 52rem;
+    padding-block: clamp(2rem, 5vw, 5rem);
+    color: var(--color-secondary);
+    line-height: 1.7;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+  }
+
+  h1, h2, strong {
+    color: var(--color-text);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin: 0.5em 0;
+  }
+
+  h2 {
+    margin: 2em 0 0.5em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .lead {
+    font-size: 1.2em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  a {
+    font-weight: 600;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.875rem, 2vw, 1.0625rem);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  th, td {
+    padding: 0.75em 0.25em;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  caption, th:first-child {
+    text-align: left;
+  }
+
+  thead {
+    color: var(--color-text);
+  }
+
+  ul {
+    padding-inline-start: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.75em;
+  }
+</style>

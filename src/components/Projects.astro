@@ -1,29 +1,54 @@
 ---
-const project = '/projects/beverage-production-planning-analysis/';
+const projects = [
+  {
+    slug: 'beverage-production-planning-analysis',
+    title: 'Beverage Production Planning Analysis',
+    stack: 'Python · MySQL · pandas · SciPy',
+    description: 'Which flavors had the largest monthly plans, and which varied most? I built a Python and MySQL pipeline to compare seven flavors across 16 months.',
+    metrics: [
+      '112 synthetic observations',
+      '7 statistical measures cross-validated in SQL and Python',
+      '9 passing automated tests',
+    ],
+    cover: 'planning_quantity_summary.png',
+    width: 3900,
+    height: 2100,
+    alt: 'Gold has the highest mean planned volume. Sandia has the largest monthly spread.',
+  },
+  {
+    slug: 'cloud-storage-cost-modeling',
+    title: 'Cloud Storage Cost Modeling',
+    stack: 'Python · MySQL · Decimal · Matplotlib',
+    description: 'A Python and MySQL analytical system that models exponential data growth, evaluates alternative cloud storage costs, and identifies financial break-even thresholds under different business retrieval scenarios.',
+    metrics: ['222 validated projections', '40 automated tests', '36 billing months'],
+    cover: 'composite_monthly_costs.png',
+    width: 2669,
+    height: 1468,
+    alt: 'Monthly Infrequent Access costs fall below Standard only at 5% retrieval, starting in month 31.',
+  },
+];
 ---
 
 <section id="projects" aria-labelledby="projects-title" tabindex="-1">
   <div class="container">
-    <h2 id="projects-title">Featured Project</h2>
-    <article>
-      <div>
-        <strong>Python · MySQL · pandas · SciPy</strong>
-        <h3>Beverage Production Planning Analysis</h3>
-        <p>
-          Which flavors had the largest monthly plans, and which varied most?
-          I built a Python and MySQL pipeline to compare seven flavors across 16 months.
-        </p>
-        <ul>
-          <li>112 synthetic observations</li>
-          <li>7 statistical measures cross-validated in SQL and Python</li>
-          <li>9 passing automated tests</li>
-        </ul>
-        <a class="button primary" href={project}>Read case study →</a>
-        <a href="https://github.com/c-lorentzen/beverage-production-planning-analysis">GitHub repository</a>
-      </div>
-      <img src={project + 'planning_quantity_summary.png'} width="3900" height="2100" loading="lazy"
-        alt="Gold has the highest mean planned volume. Sandia has the largest monthly spread." />
-    </article>
+    <h2 id="projects-title">Featured Projects</h2>
+    {projects.map(({ slug, title, stack, description, metrics, cover, width, height, alt }) => (
+      <article aria-labelledby={slug}>
+        <div>
+          <strong>{stack}</strong>
+          <h3 id={slug}>{title}</h3>
+          <p>{description}</p>
+          <ul>
+            {metrics.map(metric => <li>{metric}</li>)}
+          </ul>
+          <a class="button primary" href={'/projects/' + slug + '/'}
+            aria-label={'Read case study: ' + title}>Read case study →</a>
+          <a href={'https://github.com/c-lorentzen/' + slug}
+            aria-label={'GitHub repository: ' + title}>GitHub repository</a>
+        </div>
+        <img src={'/projects/' + slug + '/' + cover} {width} {height} {alt} loading="lazy" />
+      </article>
+    ))}
   </div>
 </section>
 
@@ -39,6 +64,10 @@ const project = '/projects/beverage-production-planning-analysis/';
     padding-inline-start: 0.4em;
     font: 750 clamp(1.875rem, 3vw, 2.75rem) / 1.15 var(--font-display);
     letter-spacing: -0.035em;
+  }
+
+  article + article {
+    margin-top: var(--space);
   }
 
   article {
