@@ -1,7 +1,7 @@
 ---
 import Monogram from './Monogram.astro';
 
-const upcoming = ['About', 'Projects', 'Experience', 'Education', 'Contact'];
+const upcoming = ['Projects', 'Experience', 'Education', 'Contact'];
 ---
 
 <header>
@@ -15,7 +15,8 @@ const upcoming = ['About', 'Projects', 'Experience', 'Education', 'Contact'];
       </svg>
     </button>
     <ul id="navigation">
-      <li><a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a></li>
+      <li><a href="/#home" aria-current={Astro.url.pathname === '/' ? 'location' : undefined}>Home</a></li>
+      <li><a href="/#about">About</a></li>
       {upcoming.map((label) => (
         <li><span role="link" aria-disabled="true" title="Coming soon">{label}</span></li>
       ))}
@@ -25,6 +26,28 @@ const upcoming = ['About', 'Projects', 'Experience', 'Education', 'Contact'];
 </header>
 
 <script>
+  const about = document.getElementById('about');
+  const homeLink = document.querySelector('#navigation a[href="/#home"]');
+  const aboutLink = document.querySelector('#navigation a[href="/#about"]');
+  if (about && homeLink && aboutLink) {
+    const updateLocation = () => {
+      const remaining = document.documentElement.scrollHeight - innerHeight;
+      // On tall screens the last section may never reach the sticky header.
+      const inAbout = remaining <= 1
+        ? location.hash === '#about'
+        : about.getBoundingClientRect().top <= innerHeight / 3 || scrollY >= remaining - 1;
+      const active = inAbout ? aboutLink : homeLink;
+      if (!active.hasAttribute('aria-current')) {
+        (inAbout ? homeLink : aboutLink).removeAttribute('aria-current');
+        active.setAttribute('aria-current', 'location');
+      }
+    };
+    updateLocation();
+    window.addEventListener('scroll', updateLocation, { passive: true });
+    window.addEventListener('resize', updateLocation);
+    window.addEventListener('hashchange', updateLocation);
+  }
+
   const toggle = document.querySelector<HTMLButtonElement>('.toggle');
   if (toggle) {
     toggle.hidden = false;
@@ -110,6 +133,7 @@ const upcoming = ['About', 'Projects', 'Experience', 'Education', 'Contact'];
   }
 
   ul a {
+    color: inherit;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -128,6 +152,7 @@ const upcoming = ['About', 'Projects', 'Experience', 'Education', 'Contact'];
   }
 
   ul a[aria-current], ul a:hover {
+    color: var(--color-accent);
     text-decoration: underline 2px;
     text-underline-offset: 0.55em;
   }
@@ -176,10 +201,6 @@ const upcoming = ['About', 'Projects', 'Experience', 'Education', 'Contact'];
   }
 
   @media (min-width: 60rem) {
-    nav {
-      min-block-size: max(4.5rem, var(--header-height));
-    }
-
     .toggle:not([hidden]) {
       display: none;
     }

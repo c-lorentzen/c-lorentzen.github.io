@@ -1,5 +1,9 @@
 @import './variables.css';
 
+html {
+  scroll-padding-block-start: calc(var(--header-height) + 1px);
+}
+
 *,
 *::before,
 *::after {

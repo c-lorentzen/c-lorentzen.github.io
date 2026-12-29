@@ -11,3 +11,9 @@
   --container-width: 82rem;
   --header-height: clamp(3.75rem, 5.25vw, 4.75rem);
 }
+
+@media (min-width: 60rem) {
+  :root {
+    --header-height: clamp(4.5rem, 5.25vw, 4.75rem);
+  }
+}

@@ -1,0 +1,72 @@
+<section class="container" id="about" aria-labelledby="about-title" tabindex="-1">
+  <h2 id="about-title">About Me</h2>
+  <div>
+    <p>
+      I'm an industrial engineer from Santa Cruz, Bolivia, currently based in
+      Gainesville, Florida.
+    </p>
+    <p>
+      My interest in developing software began during my production planning
+      internship at Industrias LURI. I created an Excel macro to automate part of
+      my work, but what caught my attention was how my supervisor used historical
+      data, inventory levels, and other factors to determine how much we should
+      produce.
+    </p>
+    <p>
+      Later, I spent more than two years working as a Hygiene and Safety Supervisor
+      at San Aurelio, where I investigated incidents, identified their causes, and
+      analyzed historical trends to help prevent future incidents.
+    </p>
+    <p>
+      When I came to the United States, I had the opportunity to continue my
+      education. I had always wanted to develop tools that could solve problems
+      like the ones I encountered in manufacturing, and that motivated me to
+      pursue Programming and Analysis at Santa Fe College.
+    </p>
+    <p>
+      Today, I want to combine my industrial engineering background with
+      programming, data analytics, and machine learning to develop tools that
+      help engineers make better decisions.
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    align-items: start;
+    row-gap: 1.5rem;
+    border-block: 1px solid var(--color-border);
+    padding-block: clamp(2rem, 4vw, 4rem);
+  }
+
+  h2 {
+    margin: 0;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font: 750 clamp(1.875rem, 3vw, 2.75rem) / 1.15 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  div {
+    font-size: clamp(1rem, 1.25vw, 1.1875rem);
+    max-inline-size: 68ch;
+    line-height: 1.7;
+    color: var(--color-secondary);
+    text-wrap: pretty;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-block-start: 1.15em;
+  }
+
+  @media (min-width: 52rem) {
+    section {
+      grid-template-columns: 1fr 3fr;
+    }
+  }
+</style>
