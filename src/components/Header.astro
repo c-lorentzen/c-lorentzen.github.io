@@ -1,7 +1,7 @@
 ---
 import Monogram from './Monogram.astro';
 
-const upcoming = ['Projects', 'Experience', 'Education', 'Contact'];
+const upcoming = ['Education', 'Contact'];
 ---
 
 <header>
@@ -17,6 +17,8 @@ const upcoming = ['Projects', 'Experience', 'Education', 'Contact'];
     <ul id="navigation">
       <li><a href="/#home" aria-current={Astro.url.pathname === '/' ? 'location' : undefined}>Home</a></li>
       <li><a href="/#about">About</a></li>
+      <li><span role="link" aria-disabled="true" title="Coming soon">Projects</span></li>
+      <li><a href="/#experience">Experience</a></li>
       {upcoming.map((label) => (
         <li><span role="link" aria-disabled="true" title="Coming soon">{label}</span></li>
       ))}
@@ -26,19 +28,27 @@ const upcoming = ['Projects', 'Experience', 'Education', 'Contact'];
 </header>
 
 <script>
-  const about = document.getElementById('about');
-  const homeLink = document.querySelector('#navigation a[href="/#home"]');
-  const aboutLink = document.querySelector('#navigation a[href="/#about"]');
-  if (about && homeLink && aboutLink) {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('#navigation a'));
+  const sections = links.flatMap(link => {
+    const section = document.getElementById(link.hash.slice(1));
+    return section ? [{ link, section }] : [];
+  });
+  if (sections.length) {
     const updateLocation = () => {
       const remaining = document.documentElement.scrollHeight - innerHeight;
-      // On tall screens the last section may never reach the sticky header.
-      const inAbout = remaining <= 1
-        ? location.hash === '#about'
-        : about.getBoundingClientRect().top <= innerHeight / 3 || scrollY >= remaining - 1;
-      const active = inAbout ? aboutLink : homeLink;
+      const threshold = Math.min(200, Math.max(80, innerHeight / 3));
+      let active = sections[0].link;
+      for (const { link, section } of sections) {
+        if (section.getBoundingClientRect().top <= threshold) active = link;
+      }
+      // Multiple anchors can share the same scroll position on tall screens.
+      if (scrollY >= remaining - 1) {
+        const target = sections.find(({ link }) => link.hash === location.hash);
+        if (target && target.section.getBoundingClientRect().top >= 0) active = target.link;
+        else if (remaining > 1) active = sections[sections.length - 1].link;
+      }
       if (!active.hasAttribute('aria-current')) {
-        (inAbout ? homeLink : aboutLink).removeAttribute('aria-current');
+        links.forEach(link => link.removeAttribute('aria-current'));
         active.setAttribute('aria-current', 'location');
       }
     };
@@ -46,6 +56,7 @@ const upcoming = ['Projects', 'Experience', 'Education', 'Contact'];
     window.addEventListener('scroll', updateLocation, { passive: true });
     window.addEventListener('resize', updateLocation);
     window.addEventListener('hashchange', updateLocation);
+    new ResizeObserver(updateLocation).observe(document.body);
   }
 
   const toggle = document.querySelector<HTMLButtonElement>('.toggle');

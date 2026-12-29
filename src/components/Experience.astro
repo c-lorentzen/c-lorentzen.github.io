@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import sanAurelio from '../assets/images/san-aurelio.jpg';
+import luri from '../assets/images/industrias-luri.webp';
+---
+
+<section class="container" id="experience" aria-labelledby="experience-title" tabindex="-1">
+  <h2 id="experience-title">Professional Experience</h2>
+  <article>
+    <div>
+      <p class="status">Upcoming</p>
+      <h3>University of Florida Information Technology</h3>
+      <p class="role">Incoming Application Developer Intern</p>
+      <p>Enterprise Systems</p>
+      <p class="meta">Gainesville, Florida | Spring 2027</p>
+      <ul>
+        <li>Selected to contribute to the development of internal enterprise resource planning (ERP) solutions.</li>
+        <li>Expected to assist with the design and testing of a training program.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <div>
+      <h3>Compañía Industrial Azucarera San Aurelio</h3>
+      <p class="role">Hygiene and Safety Supervisor</p>
+      <p class="meta">Santa Cruz, Bolivia | August 2022 – November 2024</p>
+      <ul>
+        <li>Assessed operational risks across five manufacturing areas and conducted workplace safety inspections.</li>
+        <li>Investigated workplace incidents, identified root causes, and coordinated corrective actions with multidisciplinary teams.</li>
+        <li>Analyzed historical incident data using Excel and ISOKEY to identify recurring patterns.</li>
+        <li>Supported the company's ISO 45001 recertification process.</li>
+      </ul>
+      <details>
+        <summary>View more responsibilities</summary>
+        <ul>
+          <li>Issued work permits and supervised high-risk activities, including lifting operations, work at heights, hot work, confined space entry, and excavation.</li>
+          <li>Conducted safety orientations and employee training sessions.</li>
+          <li>Monitored fire extinguishers and smoke detection systems.</li>
+          <li>Prepared technical reports and internal safety communications.</li>
+          <li>Coordinated workplace inspections with operational personnel and monitored external pest control services.</li>
+        </ul>
+      </details>
+    </div>
+    <Image
+      src={sanAurelio}
+      alt="Cristhian Lorentzen wearing a hard hat beside red fire protection equipment and storage tanks at San Aurelio."
+      format="webp"
+      widths={[320, 480, 640, 960, 1280]}
+      sizes="(min-width: 56rem) min(30vw, 28rem), min(85vw, 28rem)"
+      loading="lazy"
+    />
+  </article>
+
+  <article>
+    <div>
+      <h3>Industrias LURI</h3>
+      <p class="role">Production Planning Intern</p>
+      <p class="meta">Santa Cruz, Bolivia | April 2022 – July 2022</p>
+      <ul>
+        <li>Prepared and entered production orders for four manufacturing plants using TR4 and Microsoft Excel.</li>
+        <li>Adjusted production quantities according to manufacturing capacity and demand requirements.</li>
+        <li>Developed an Excel macro with lookup formulas to automate part of the production order preparation process.</li>
+      </ul>
+      <details>
+        <summary>View more responsibilities</summary>
+        <ul>
+          <li>Verified the availability of raw materials and production supplies before processing manufacturing orders.</li>
+          <li>Coordinated with different departments to support production planning activities.</li>
+        </ul>
+      </details>
+    </div>
+    <Image
+      class="portrait"
+      src={luri}
+      alt="Cristhian Lorentzen standing in front of a pallet of stacked blue cans at Industrias LURI."
+      format="webp"
+      widths={[224, 448, 672]}
+      sizes="14rem"
+      loading="lazy"
+    />
+  </article>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h2 {
+    margin: 0 0 1em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font: 750 clamp(1.875rem, 3vw, 2.75rem) / 1.15 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  article {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 4%;
+    align-items: start;
+    margin-inline-start: 5px;
+    padding-inline-start: clamp(1rem, 2.5vw, 2.5rem);
+    color: var(--color-secondary);
+    font-size: clamp(1rem, 1.25vw, 1.1875rem);
+    line-height: 1.6;
+  }
+
+  article:not(:last-child) {
+    padding-block-end: clamp(2rem, 4vw, 4rem);
+  }
+
+  article:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 0.8em;
+    height: 100%;
+    border-left: 1px solid var(--color-border);
+  }
+
+  article::after {
+    content: '';
+    position: absolute;
+    top: 0.8em;
+    left: 0;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  div {
+    max-width: 72ch;
+  }
+
+  h3, p, ul {
+    margin: 0;
+  }
+
+  h3 {
+    font: 750 clamp(1.375rem, 2vw, 1.875rem) / 1.25 var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  .status {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .role {
+    margin-top: 0.4em;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .meta {
+    font-size: 0.9375em;
+    text-wrap: balance;
+  }
+
+  ul {
+    padding-inline-start: 1.2em;
+    margin-top: 0.9em;
+    text-wrap: pretty;
+  }
+
+  li + li {
+    margin-top: 0.45em;
+  }
+
+  details {
+    margin-top: 0.5em;
+  }
+
+  summary {
+    width: fit-content;
+    padding-block: 0.65em;
+    cursor: pointer;
+    font-size: 0.9375em;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  summary:hover {
+    text-decoration: underline;
+  }
+
+  img {
+    justify-self: center;
+    width: min(100%, 28rem);
+    height: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .portrait {
+    max-width: 14rem;
+  }
+
+  @media (min-width: 56rem) {
+    article:has(img) {
+      grid-template-columns: minmax(0, 1fr) 35%;
+    }
+  }
+</style>
