@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="970" viewBox="0 0 1200 970" role="img" aria-labelledby="title desc">
+<title id="title">Monthly planning schema</title><desc id="desc">Single MySQL table after migration 03. Each month and flavor pair identifies at most one plan. All columns are non-null.</desc>
+<rect x="0" y="0" width="1200" height="970" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<text x="40" y="44" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#135FB0">BEVERAGE PRODUCTION PLANNING   /   DATABASE</text>
+<text x="40" y="94" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#122D4A">Monthly planning schema</text>
+<rect x="40" y="131" width="1120" height="78" rx="0" fill="#122D4A" stroke="#122D4A"/>
+<text x="62" y="180" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">synthetic_monthly_plans</text>
+<text x="790" y="178" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#D0E5FF">MySQL 8  /  honors_beverage_planning</text>
+<rect x="40" y="209" width="1120" height="50" rx="0" fill="#EFF6FD" stroke="#C2D2E2"/>
+<text x="62" y="241" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#135FB0">KEY</text>
+<text x="158" y="241" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#135FB0">COLUMN</text>
+<text x="500" y="241" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#135FB0">DATA TYPE</text>
+<text x="830" y="241" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#135FB0">DEFAULT</text>
+<text x="990" y="241" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#135FB0">NULLABLE</text>
+<rect x="40" y="259" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="62" y="291" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">PK</text>
+<text x="158" y="291" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">id</text>
+<text x="500" y="291" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">INT  AUTO_INCREMENT</text>
+<text x="830" y="291" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">—</text>
+<text x="990" y="291" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="308" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="62" y="340" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">U1</text>
+<text x="158" y="340" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">plan_month</text>
+<text x="500" y="340" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">DATE</text>
+<text x="830" y="340" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">—</text>
+<text x="990" y="340" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="357" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="62" y="389" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">U1</text>
+<text x="158" y="389" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">flavor</text>
+<text x="500" y="389" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">VARCHAR(50)</text>
+<text x="830" y="389" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">—</text>
+<text x="990" y="389" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="406" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="158" y="438" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">planned_quantity</text>
+<text x="500" y="438" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">DECIMAL(14,2)</text>
+<text x="830" y="438" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">—</text>
+<text x="990" y="438" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="455" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="158" y="487" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">quantity_unit</text>
+<text x="500" y="487" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">VARCHAR(20)</text>
+<text x="830" y="487" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">—</text>
+<text x="990" y="487" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="504" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="158" y="536" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">can_size_ml</text>
+<text x="500" y="536" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">SMALLINT UNSIGNED</text>
+<text x="830" y="536" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">695</text>
+<text x="990" y="536" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="553" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="158" y="585" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">production_line_id</text>
+<text x="500" y="585" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">TINYINT UNSIGNED</text>
+<text x="830" y="585" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">1</text>
+<text x="990" y="585" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="602" width="1120" height="49" rx="0" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="158" y="634" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#122D4A">cans_per_case</text>
+<text x="500" y="634" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">SMALLINT UNSIGNED</text>
+<text x="830" y="634" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#122D4A">12</text>
+<text x="990" y="634" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#415971">No</text>
+<rect x="40" y="651" width="1120" height="64" rx="0" fill="#EFF6FD" stroke="#C2D2E2"/>
+<text x="62" y="691" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">PK</text>
+<text x="109" y="691" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#122D4A">Primary key (id)</text>
+<text x="377" y="691" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">U1</text>
+<text x="425" y="691" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#122D4A">uq_month_flavor   UNIQUE (plan_month, flavor)</text>
+<text x="40" y="768" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">CHECK constraints</text>
+<polyline points="40,785 590,785" stroke="#C2D2E2" stroke-width="1" fill="none"/>
+<text x="40" y="816" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">chk_quantity</text>
+<text x="292" y="816" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#122D4A">planned_quantity &gt;= 0</text>
+<polyline points="40,834 590,834" stroke="#C2D2E2" stroke-width="1" fill="none"/>
+<text x="40" y="865" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">chk_quantity_unit</text>
+<text x="292" y="865" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#122D4A">quantity_unit = &#x27;cases&#x27;</text>
+<polyline points="40,883 590,883" stroke="#C2D2E2" stroke-width="1" fill="none"/>
+<text x="40" y="914" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">chk_can_size</text>
+<text x="292" y="914" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#122D4A">can_size_ml = 695</text>
+<polyline points="610,785 1160,785" stroke="#C2D2E2" stroke-width="1" fill="none"/>
+<text x="610" y="816" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">chk_cans_per_case</text>
+<text x="862" y="816" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#122D4A">cans_per_case = 12</text>
+<polyline points="610,834 1160,834" stroke="#C2D2E2" stroke-width="1" fill="none"/>
+<text x="610" y="865" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#135FB0">chk_production_line</text>
+<text x="862" y="865" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#122D4A">production_line_id = 1</text>
+</svg>

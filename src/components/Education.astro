@@ -1,5 +1,9 @@
 ---
 import { Image } from 'astro:assets';
+import CertificateViewer from './CertificateViewer.astro';
+import safety from '../assets/certificates/occupational-safety.webp';
+import powerBI from '../assets/certificates/power-bi.webp';
+import excel from '../assets/certificates/excel.webp';
 import graduation from '../assets/images/graduation-uagrm.jpg';
 ---
 
@@ -74,11 +78,20 @@ import graduation from '../assets/images/graduation-uagrm.jpg';
   <h3>Professional Training</h3>
   <dl class="training">
     <dt>Occupational Safety, Health and Well-being</dt>
-    <dd>UAGRM | 360 academic hours | 2023</dd>
+    <dd>
+      UAGRM | 360 academic hours | 2023
+      <CertificateViewer certificate={{ image: safety, title: 'Occupational Safety, Health and Well-being' }} />
+    </dd>
     <dt>Microsoft Power BI</dt>
-    <dd>UAGRM | 15 academic hours | 2022</dd>
+    <dd>
+      UAGRM | 15 academic hours | 2022
+      <CertificateViewer certificate={{ image: powerBI, title: 'Microsoft Power BI' }} />
+    </dd>
     <dt>Microsoft Excel — Basic to Advanced</dt>
-    <dd>UAGRM | 36 academic hours | 2022</dd>
+    <dd>
+      UAGRM | 36 academic hours | 2022
+      <CertificateViewer certificate={{ image: excel, title: 'Microsoft Excel — Basic to Advanced' }} />
+    </dd>
   </dl>
 </section>
 

@@ -16,7 +16,7 @@ import Monogram from './Monogram.astro';
     <ul id="navigation">
       <li><a href="/#home" aria-current={Astro.url.pathname === '/' ? 'location' : undefined}>Home</a></li>
       <li><a href="/#about">About</a></li>
-      <li><span role="link" aria-disabled="true" title="Coming soon">Projects</span></li>
+      <li><a href="/#projects" aria-current={Astro.url.pathname.startsWith('/projects/') ? 'location' : undefined}>Projects</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/#education">Education</a></li>
       <li><span role="link" aria-disabled="true" title="Coming soon">Contact</span></li>

@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+
+const repo = 'https://github.com/c-lorentzen/beverage-production-planning-analysis';
+const docs = repo + '/blob/main/docs/';
+const figures = '/projects/beverage-production-planning-analysis/';
+---
+
+<BaseLayout
+  title="Beverage Production Planning Analysis | Cristhian Lorentzen"
+  description="A Python and MySQL case study comparing planned beverage volumes and monthly variability across 112 synthetic observations."
+>
+  <article class="container">
+    <a href="/#projects">← Back to projects</a>
+    <h1>Beverage Production Planning Analysis</h1>
+    <p class="lead">
+      Gold had the largest average monthly plan. Sandia varied the most.
+      Those two findings answer different planning questions about typical workload
+      and how much that workload changes from month to month.
+    </p>
+    <p>
+      My production planning internship at Industrias LURI inspired this honors project
+      at Santa Fe College. I used <strong>112 synthetic observations</strong> to keep
+      company quantities private. All volumes and simulation parameters are fictional.
+    </p>
+    <nav aria-label="Project resources">
+      <a class="button primary" href={repo}>GitHub repository</a>
+      <a href={docs + 'runbook.md'}>Technical runbook</a>
+      <a href={docs + 'synthetic_data_methodology.md'}>Simulation methodology</a>
+    </nav>
+
+    <h2>From simulation to verified records</h2>
+    <p>
+      Each row represents one monthly plan for one of seven flavors from January 2022
+      through April 2023. A case holds twelve 695 mL cans. Keeping the pack size fixed
+      makes case volumes comparable across flavors.
+    </p>
+    <p>
+      I seeded NumPy with 2026 and drew 16 independent quantities per flavor from a
+      normal distribution. Each flavor’s standard deviation was 15% of its assumed
+      mean. I rounded to whole cases, enforced a minimum of one and checked the
+      generated data against the committed CSV.
+    </p>
+    <ProjectFigure src={figures + 'data_pipeline.svg'} width={1200} height={974}
+      alt="NumPy simulation flows through CSV validation and MySQL into analysis and plotting.">
+      The analysis reads verified records from MySQL. The automated tests run independently.
+    </ProjectFigure>
+
+    <h2>Preventing duplicate and partial loads</h2>
+    <p>
+      I validated the CSV before connecting to MySQL. A unique constraint on month
+      and flavor prevents duplicate plans. Database checks enforce the case unit,
+      packaging, line number and nonnegative quantities. Python also requires positive integers.
+    </p>
+    <p>
+      The loader inserts records only into an empty table. On every run it compares
+      the row count and all seven source fields with the CSV, excluding the generated ID.
+      It commits after verification and rolls back on error, so rerunning the loader
+      preserves existing records and exposes mismatches.
+    </p>
+    <ProjectFigure src={figures + 'database_erd.svg'} width={1200} height={970}
+      alt="Schema for synthetic_monthly_plans showing eight columns, keys and five check constraints.">
+      The primary key identifies each row. The month and flavor together identify a plan.
+    </ProjectFigure>
+
+    <h2>Checking the calculations</h2>
+    <p>
+      I cross-validated <strong>seven statistical measures</strong> for each flavor by
+      comparing pandas results with unrounded SQL aggregates. I checked the count,
+      mean, minimum, maximum, range, sample variance and sample standard deviation.
+    </p>
+    <p>
+      <strong>Nine automated tests passed.</strong> The Python unittest suite covers
+      reproducibility, data integrity, descriptive statistics, quartiles, outlier
+      detection and inference, including regression checks for Gold. A separate manual
+      integration check covered the 112-row MySQL load, SQL and Python agreement,
+      inference and export of all three Matplotlib charts.
+    </p>
+
+    <h2>Typical volume and monthly variation</h2>
+    <p>
+      Gold averaged <strong>1,509.44 cases</strong> per month. Sandia had the largest
+      sample standard deviation at <strong>263.07 cases</strong>. A planner looking
+      only at average volume would miss which flavor showed the widest absolute variation.
+    </p>
+    <ProjectFigure src={figures + 'planning_quantity_summary.png'} width={3900} height={2100}
+      alt="Mean monthly cases by flavor, led by Gold, with the widest error bar for Sandia.">
+      Each bar extends one sample standard deviation on either side of the mean.
+      It describes monthly spread, not uncertainty in the mean.
+    </ProjectFigure>
+    <p>
+      Uva had the smallest sample standard deviation at 133.21 cases, yet one
+      859-case plan fell below the lower outlier threshold. I calculated quartiles
+      as the medians of the two halves of the sorted sample.
+    </p>
+    <ProjectFigure src={figures + 'boxplots_by_flavor.png'} width={3900} height={2100}
+      alt="Boxplots ranked by median with a low observation of 859 cases for Uva.">
+      Values more than 1.5 interquartile ranges beyond either quartile are flagged for review.
+    </ProjectFigure>
+    <ProjectFigure src={figures + 'histograms_by_flavor.png'} width={4500} height={2400}
+      alt="Seven five-bin histograms of monthly planned cases, one per flavor.">
+      The frequency scale is shared. Each flavor has its own case range, so compare
+      the horizontal labels before comparing volumes.
+    </ProjectFigure>
+
+    <h2>Testing Gold’s planning baseline</h2>
+    <p>
+      I used SciPy to test whether Gold’s mean differed from its fictional baseline
+      of 1,500 cases. The 95% confidence interval for the mean was 1,394.13 to
+      1,624.74 cases. A two-sided one-sample t-test gave <em>t</em>(15) = 0.1745
+      and <em>p</em> = 0.863840. At the 5% significance level, the 16 observations
+      provided insufficient evidence of a difference. This does not establish equality.
+    </p>
+    <h2>Limits of the analysis</h2>
+    <p>
+      The simulation assumes independent months and omits trends, seasonality,
+      downtime and material shortages. The baseline also supplied the mean used
+      to generate Gold’s plans. These results illustrate the analytical workflow.
+      They cannot forecast demand, establish actual output or measure factory performance.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    max-width: 52rem;
+    padding-block: clamp(2rem, 5vw, 5rem);
+    color: var(--color-secondary);
+    line-height: 1.7;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+  }
+
+  h1, h2, strong {
+    color: var(--color-text);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin: 0.5em 0;
+  }
+
+  h2 {
+    margin: 2em 0 0.5em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .lead {
+    font-size: 1.2em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  a {
+    font-weight: 600;
+  }
+</style>

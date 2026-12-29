@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="974" viewBox="0 0 1200 974" role="img" aria-labelledby="title desc">
+<title id="title">Production planning pipeline</title><desc id="desc">Read across the top row, then right to left through ingestion and storage. Shared retrieval feeds three analyses. Tests run separately.</desc>
+<rect x="0" y="0" width="1200" height="974" rx="0" fill="#FFFFFF" stroke="#FFFFFF"/>
+<text x="40" y="44" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#135FB0">BEVERAGE PRODUCTION PLANNING   /   ARCHITECTURE</text>
+<text x="40" y="94" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" fill="#122D4A">From simulated plans to statistical analysis</text>
+<rect x="40" y="130" width="344" height="180" rx="10" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="58" y="160" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">generate_synthetic_data.py</text>
+<text x="58" y="196" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">NumPy simulation</text>
+<text x="58" y="229" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">7 fictional flavor baselines</text>
+<text x="58" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Normal draws, SD = 15% of mean</text>
+<text x="58" y="287" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Seed 2026  /  16 months</text>
+<rect x="428" y="130" width="344" height="180" rx="10" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="446" y="160" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">Pandas</text>
+<text x="446" y="196" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">Dataset validation</text>
+<text x="446" y="229" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Positive whole cases, no nulls</text>
+<text x="446" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Unique month and flavor pairs</text>
+<text x="446" y="287" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">12 cans per case, 695 mL each</text>
+<rect x="816" y="130" width="344" height="180" rx="10" fill="#EFF6FD" stroke="#86B4E2"/>
+<text x="834" y="160" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">data/synthetic/</text>
+<text x="834" y="196" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">Synthetic CSV</text>
+<text x="834" y="229" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">synthetic_monthly_plans.csv</text>
+<text x="834" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">112 observations</text>
+<text x="834" y="287" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">7 flavors × 16 months</text>
+<polyline points="385,220 424,220" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="414,227 424,220 414,213" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="773,220 812,220" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="802,227 812,220 802,213" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="988,311 988,350" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="995,340 988,350 981,340" stroke="#135FB0" stroke-width="3" fill="none"/>
+<rect x="816" y="354" width="344" height="180" rx="10" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="834" y="384" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">load_synthetic_data.py</text>
+<text x="834" y="420" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">Python ingestion</text>
+<text x="834" y="453" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Validate CSV, insert if empty</text>
+<text x="834" y="482" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Verify rows before commit</text>
+<text x="834" y="511" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Roll back on error</text>
+<rect x="428" y="354" width="344" height="180" rx="10" fill="#EFF6FD" stroke="#86B4E2"/>
+<text x="446" y="384" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">honors_beverage_planning</text>
+<text x="446" y="420" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">MySQL 8</text>
+<text x="446" y="453" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">synthetic_monthly_plans</text>
+<text x="446" y="482" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Primary key and unique pair</text>
+<text x="446" y="511" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">CHECK constraints</text>
+<rect x="40" y="354" width="344" height="180" rx="10" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="58" y="384" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">descriptive_statistics.py</text>
+<text x="58" y="420" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">Shared data retrieval</text>
+<text x="58" y="453" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">retrieve_data() reads plans</text>
+<text x="58" y="482" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">and SQL aggregates using</text>
+<text x="58" y="511" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">db_connection.py</text>
+<polyline points="815,444 776,444" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="786,437 776,444 786,451" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="427,444 388,444" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="398,437 388,444 398,451" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="212,534 212,579 988,579" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="212,579 212,619" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="219,609 212,619 205,609" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="600,579 600,619" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="607,609 600,619 593,609" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="988,579 988,619" stroke="#135FB0" stroke-width="3" fill="none"/>
+<polyline points="995,609 988,619 981,609" stroke="#135FB0" stroke-width="3" fill="none"/>
+<rect x="40" y="623" width="344" height="180" rx="10" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="58" y="653" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">descriptive_statistics.py</text>
+<text x="58" y="689" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">Cross-validation</text>
+<text x="58" y="722" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Compare SQL and pandas</text>
+<text x="58" y="751" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">counts, means, extrema, range,</text>
+<text x="58" y="780" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">sample variance and SD</text>
+<rect x="428" y="623" width="344" height="180" rx="10" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="446" y="653" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">statistical_inference.py</text>
+<text x="446" y="689" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">SciPy inference</text>
+<text x="446" y="722" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Gold sample, n = 16</text>
+<text x="446" y="751" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">95% confidence interval</text>
+<text x="446" y="780" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Two-sided t-test vs. 1,500 cases</text>
+<rect x="816" y="623" width="344" height="180" rx="10" fill="#FFFFFF" stroke="#C2D2E2"/>
+<text x="834" y="653" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#135FB0">statistical_visualizations.py</text>
+<text x="834" y="689" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#122D4A">Matplotlib figures</text>
+<text x="834" y="722" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Histograms and boxplots</text>
+<text x="834" y="751" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Uses calculate_statistics()</text>
+<text x="834" y="780" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#415971">Quartiles and 1.5 × IQR fences</text>
+<rect x="40" y="841" width="1120" height="100" rx="10" fill="#122D4A" stroke="#122D4A"/>
+<text x="62" y="880" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">Independent tests</text>
+<text x="62" y="913" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#BEDBFA">tests/test_analysis.py</text>
+<text x="347" y="880" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">9 unittest checks run without MySQL</text>
+<text x="347" y="913" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#FFFFFF">Seed replay, CSV integrity, statistical functions and Gold regression</text>
+</svg>

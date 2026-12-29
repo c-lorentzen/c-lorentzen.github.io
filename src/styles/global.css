@@ -29,6 +29,7 @@ a {
 }
 
 .button {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -61,7 +62,7 @@ a {
     color: white;
   }
 
-  .button.primary:enabled:hover {
+  .button.primary:is(:enabled, a):hover {
     background: #1d4ed8;
     border-color: #1d4ed8;
   }

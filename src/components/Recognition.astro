@@ -1,3 +1,9 @@
+---
+import CertificateViewer from './CertificateViewer.astro';
+import excellence from '../assets/certificates/academic-excellence.webp';
+import walterTarr from '../assets/certificates/walter-tarr.webp';
+---
+
 <section class="container" aria-labelledby="recognition-title">
   <h2 id="recognition-title">Academic Recognition &amp; Scholarships</h2>
   <div>
@@ -6,6 +12,7 @@
       <h4>Academic Excellence Award</h4>
       <p>Gabriel René Moreno Autonomous University | 2022</p>
       <p>Ranked first among eighth-semester Industrial Engineering students.</p>
+      <CertificateViewer certificate={{ image: excellence, title: 'Academic Excellence Award' }} />
     </article>
     <article>
       <h4>Honors Program</h4>
@@ -13,9 +20,9 @@
       <p>Completed Honors projects in statistical analysis and mathematical modeling using Python and MySQL.</p>
     </article>
     <article>
-      <h4>Dean's List</h4>
-      <p>Santa Fe College | Four academic terms</p>
-      <p>Summer 2025, Fall 2025, Spring 2026 and Fall 2026.</p>
+      <h4>Dean’s List — Four Semesters</h4>
+      <p>Santa Fe College</p>
+      <p>Summer 2025 · Fall 2025 · Spring 2026 · Fall 2026</p>
     </article>
   </div>
   <div>
@@ -24,6 +31,7 @@
       <h4>Walter Tarr Scholarship</h4>
       <p>Cooperative Living Organization | 2026–2027</p>
       <p>Recognized for exemplifying cooperative living, responsibility, and scholarship.</p>
+      <CertificateViewer certificate={{ image: walterTarr, title: 'Walter Tarr Scholarship' }} />
     </article>
     <article>
       <h4>Career and Technical Education (CTE) Scholarship</h4>

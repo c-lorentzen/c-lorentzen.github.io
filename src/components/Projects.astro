@@ -1,0 +1,89 @@
+---
+const project = '/projects/beverage-production-planning-analysis/';
+---
+
+<section id="projects" aria-labelledby="projects-title" tabindex="-1">
+  <div class="container">
+    <h2 id="projects-title">Featured Project</h2>
+    <article>
+      <div>
+        <strong>Python · MySQL · pandas · SciPy</strong>
+        <h3>Beverage Production Planning Analysis</h3>
+        <p>
+          Which flavors had the largest monthly plans, and which varied most?
+          I built a Python and MySQL pipeline to compare seven flavors across 16 months.
+        </p>
+        <ul>
+          <li>112 synthetic observations</li>
+          <li>7 statistical measures cross-validated in SQL and Python</li>
+          <li>9 passing automated tests</li>
+        </ul>
+        <a class="button primary" href={project}>Read case study →</a>
+        <a href="https://github.com/c-lorentzen/beverage-production-planning-analysis">GitHub repository</a>
+      </div>
+      <img src={project + 'planning_quantity_summary.png'} width="3900" height="2100" loading="lazy"
+        alt="Gold has the highest mean planned volume. Sandia has the largest monthly spread." />
+    </article>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  h2 {
+    margin: 0 0 1em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font: 750 clamp(1.875rem, 3vw, 2.75rem) / 1.15 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  article {
+    display: grid;
+    align-items: center;
+    gap: var(--space);
+    padding: clamp(1rem, 3vw, 3rem);
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    color: var(--color-secondary);
+  }
+
+  strong, li::marker {
+    color: var(--color-accent);
+  }
+
+  h3 {
+    margin: 0.5em 0;
+    color: var(--color-text);
+    font: 750 clamp(1.5rem, 2.5vw, 2.25rem) / 1.15 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  ul {
+    padding-inline-start: 1.25em;
+    line-height: 1.75;
+  }
+
+  a {
+    display: inline-block;
+    margin: 0.5rem 1rem 0 0;
+    font-weight: 600;
+    max-width: 100%;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+  }
+
+  @media (min-width: 60rem) {
+    article {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+</style>
