@@ -1,0 +1,11 @@
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-background: #FAFAFA;
+  --color-text: #0F172A;
+  --color-accent: #2563EB;
+  --color-secondary: #475569;
+  --color-border: #E2E8F0;
+  --space: clamp(0.75rem, 0.5rem + 1vw, 2rem);
+  --gutter: clamp(1rem, 5vw, 6rem);
+  --container-width: 90rem;
+}
