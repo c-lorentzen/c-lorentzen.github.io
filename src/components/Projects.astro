@@ -1,6 +1,22 @@
 ---
 const projects = [
   {
+    slug: 'market-data-platform',
+    title: 'Market Data Platform (MDP)',
+    stack: 'Python · MySQL · pandas · NumPy · MetaTrader 5',
+    description: 'A modular platform for acquiring, validating and analyzing multi-timeframe market data, with reproducible quantitative research, relational storage and automated quality controls.',
+    metrics: [
+      '159 passing automated regression tests',
+      '21 supported timeframe definitions',
+      '5,400 deterministic synthetic candles',
+    ],
+    cover: 'system_architecture.svg',
+    width: 1000,
+    height: 796,
+    alt: 'Market Data Platform architecture connecting acquisition, persistence, shared time rules, analytics and reporting.',
+    repository: 'https://github.com/c-lorentzen/market-data-platform-public',
+  },
+  {
     slug: 'beverage-production-planning-analysis',
     title: 'Beverage Production Planning Analysis',
     stack: 'Python · MySQL · pandas · SciPy',
@@ -32,7 +48,7 @@ const projects = [
 <section id="projects" aria-labelledby="projects-title" tabindex="-1">
   <div class="container">
     <h2 id="projects-title">Featured Projects</h2>
-    {projects.map(({ slug, title, stack, description, metrics, cover, width, height, alt }) => (
+    {projects.map(({ slug, title, stack, description, metrics, cover, width, height, alt, repository }) => (
       <article aria-labelledby={slug}>
         <div>
           <strong>{stack}</strong>
@@ -43,8 +59,9 @@ const projects = [
           </ul>
           <a class="button primary" href={'/projects/' + slug + '/'}
             aria-label={'Read case study: ' + title}>Read case study →</a>
-          <a href={'https://github.com/c-lorentzen/' + slug}
-            aria-label={'GitHub repository: ' + title}>GitHub repository</a>
+          <a class={repository ? 'button secondary' : undefined}
+            href={repository ?? 'https://github.com/c-lorentzen/' + slug}
+            aria-label={'GitHub repository: ' + title}>{repository ? 'View on GitHub' : 'GitHub repository'}</a>
         </div>
         <img src={'/projects/' + slug + '/' + cover} {width} {height} {alt} loading="lazy" />
       </article>

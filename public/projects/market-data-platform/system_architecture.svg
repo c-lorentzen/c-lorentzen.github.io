@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="796" viewBox="0 0 1000 796" role="img" aria-labelledby="title desc">
+<title id="title">Market Data Platform - System architecture</title><desc id="desc">Logical implemented modules, external MT5 and MySQL, shared temporal rules, diagnostic checks, research and experimental dataset preparation.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52677a"/></marker><marker id="tealArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#168078"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="43" font-size="30" font-weight="700" fill="#15324d" text-anchor="start">System architecture</text>
+<text x="32" y="70" font-size="17" font-weight="400" fill="#52677a" text-anchor="start">Market Data Platform | Logical components and representative data paths</text>
+<text x="32" y="108" font-size="15" font-weight="700" fill="#52677a" text-anchor="start">ACQUISITION &amp; PERSISTENCE</text>
+<path d="M 312 169 H 350" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 634 169 H 672" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 820 217 V 239 H 500 V 258" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 312 301 H 350" fill="none" stroke="#168078" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#tealArrow)"/>
+<path d="M 172 258 V 239 H 492 V 217" fill="none" stroke="#168078" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#tealArrow)"/>
+<path d="M 634 301 H 672" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 500 350 V 380 H 172 V 420" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 500 380 V 420" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 500 380 H 820 V 420" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 634 467 H 672" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 820 514 V 557 H 172 V 591" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 820 557 H 500 V 591" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 820 557 V 591" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="32" y="121" width="280" height="96" rx="9" fill="#edf5fb" stroke="#8ab0cb" stroke-width="1.5"/>
+<text x="46" y="148" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">MetaTrader 5</text>
+<text x="46" y="172" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">External terminal / Python API</text>
+<text x="46" y="192" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Historical and recent candles</text>
+<rect x="350" y="121" width="284" height="96" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="364" y="148" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Ingestion</text>
+<text x="364" y="172" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Normalized UTC OHLCV</text>
+<text x="364" y="192" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Closed-candle checks</text>
+<rect x="672" y="121" width="296" height="96" rx="9" fill="#edf5fb" stroke="#8ab0cb" stroke-width="1.5"/>
+<text x="686" y="148" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">MySQL persistence</text>
+<text x="686" y="172" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">market_candles table</text>
+<text x="686" y="192" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Parameterized reads / upserts</text>
+<rect x="32" y="258" width="280" height="92" rx="9" fill="#e8f6f2" stroke="#8dc0b6" stroke-width="1.5"/>
+<text x="46" y="285" font-size="19" font-weight="700" fill="#176b64" text-anchor="start">Shared timeframe rules</text>
+<text x="46" y="309" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">21 definitions; exact closes</text>
+<text x="46" y="329" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Registry and alignment</text>
+<rect x="350" y="258" width="284" height="92" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="364" y="285" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Historical loaders</text>
+<text x="364" y="309" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Date range / as-of cutoff</text>
+<text x="364" y="329" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Closed-only analytical reads</text>
+<rect x="672" y="258" width="296" height="92" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="686" y="285" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Quality diagnostics</text>
+<text x="686" y="309" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">OHLC, missing values, gaps</text>
+<text x="686" y="329" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Parent-child validation</text>
+<text x="32" y="372" font-size="15" font-weight="700" fill="#52677a" text-anchor="start">ANALYSIS &amp; RESEARCH</text>
+<rect x="32" y="420" width="280" height="94" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="46" y="447" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Feature engineering</text>
+<text x="46" y="471" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Candle geometry, returns</text>
+<text x="46" y="491" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Rolling statistics</text>
+<rect x="350" y="420" width="284" height="94" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="364" y="447" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Market structure</text>
+<text x="364" y="471" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Pivots, regression, zones</text>
+<text x="364" y="491" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Multi-timeframe channels</text>
+<rect x="672" y="420" width="296" height="94" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="686" y="447" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Quantitative research</text>
+<text x="686" y="471" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Signals, trade simulation</text>
+<text x="686" y="491" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Walk-forward evaluation</text>
+<text x="32" y="547" font-size="15" font-weight="700" fill="#52677a" text-anchor="start">RESEARCH ARTIFACTS &amp; OUTPUTS</text>
+<rect x="32" y="591" width="280" height="112" rx="9" fill="#edf5fb" stroke="#8ab0cb" stroke-width="1.5"/>
+<text x="46" y="618" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Research cache</text>
+<text x="46" y="642" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Entry research snapshots</text>
+<text x="46" y="662" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Provenance and reuse checks</text>
+<text x="46" y="682" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">CSV + workload + metadata</text>
+<rect x="350" y="591" width="284" height="112" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="364" y="618" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Reports / visualization</text>
+<text x="364" y="642" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Performance and risk summaries</text>
+<text x="364" y="662" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Charts, CSV and PDF</text>
+<rect x="672" y="591" width="296" height="112" rx="9" fill="#fff6e6" stroke="#d9b975" stroke-width="1.5"/>
+<text x="686" y="618" font-size="19" font-weight="700" fill="#805c16" text-anchor="start">ML dataset preparation</text>
+<text x="686" y="642" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Experimental research output</text>
+<text x="686" y="662" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Features, labels, time splits</text>
+<text x="686" y="682" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">No trained model</text>
+<path d="M 312 647 H 350" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 172 703 V 718 H 820 V 703" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 40 746 H 78" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="90" y="752" font-size="16" font-weight="400" fill="#23364b" text-anchor="start">Data / workflow</text>
+<path d="M 290 746 H 328" fill="none" stroke="#168078" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#tealArrow)"/>
+<text x="340" y="752" font-size="16" font-weight="400" fill="#23364b" text-anchor="start">Shared boundary rules</text>
+<rect x="612" y="733" width="16" height="16" rx="3" fill="#fff6e6" stroke="#d9b975" stroke-width="1.5"/>
+<text x="638" y="747" font-size="16" font-weight="400" fill="#23364b" text-anchor="start">Experimental dataset workflow</text>
+<text x="32" y="778" font-size="16" font-weight="400" fill="#52677a" text-anchor="start">Cache reuse: verified snapshots feed later candidate validation and export workflows.</text>
+</g></svg>

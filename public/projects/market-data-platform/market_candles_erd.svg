@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="710" viewBox="0 0 1000 710" role="img" aria-labelledby="title desc">
+<title id="title">Database schema - market_candles</title><desc id="desc">Single implemented MySQL table, all 13 columns, primary key, natural unique key and secondary index. No foreign key relationships.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52677a"/></marker><marker id="tealArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#168078"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="43" font-size="30" font-weight="700" fill="#15324d" text-anchor="start">Database architecture</text>
+<text x="32" y="70" font-size="17" font-weight="400" fill="#52677a" text-anchor="start">MySQL | market_candles (single implemented table)</text>
+<rect x="32" y="94" width="936" height="499" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<rect x="32" y="94" width="936" height="45" rx="7" fill="#15324d"/>
+<text x="48" y="123" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Column</text>
+<text x="272" y="123" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">SQL type</text>
+<text x="500" y="123" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Constraint / default</text>
+<text x="785" y="123" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Purpose</text>
+<rect x="33" y="139" width="934" height="34" fill="#eef3f8"/>
+<text x="48" y="162" font-size="16" font-weight="700" fill="#15324d" text-anchor="start">id</text>
+<text x="272" y="162" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">BIGINT</text>
+<text x="500" y="162" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">PK, auto increment</text>
+<text x="785" y="162" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Row identifier</text>
+<text x="48" y="196" font-size="16" font-weight="700" fill="#15324d" text-anchor="start">symbol</text>
+<text x="272" y="196" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">VARCHAR(32)</text>
+<text x="500" y="196" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">NOT NULL, UQ (1)</text>
+<text x="785" y="196" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Market symbol</text>
+<rect x="33" y="207" width="934" height="34" fill="#eef3f8"/>
+<text x="48" y="230" font-size="16" font-weight="700" fill="#15324d" text-anchor="start">timeframe</text>
+<text x="272" y="230" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">VARCHAR(10)</text>
+<text x="500" y="230" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">NOT NULL, UQ (1)</text>
+<text x="785" y="230" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Registry label</text>
+<text x="48" y="264" font-size="16" font-weight="700" fill="#15324d" text-anchor="start">timestamp_utc</text>
+<text x="272" y="264" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">DATETIME</text>
+<text x="500" y="264" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">NOT NULL, UQ (1)</text>
+<text x="785" y="264" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">UTC candle open</text>
+<rect x="33" y="275" width="934" height="34" fill="#eef3f8"/>
+<text x="48" y="298" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">open_price</text>
+<text x="272" y="298" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">DECIMAL(18,8)</text>
+<text x="500" y="298" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">NOT NULL</text>
+<text x="785" y="298" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Open</text>
+<text x="48" y="332" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">high_price</text>
+<text x="272" y="332" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">DECIMAL(18,8)</text>
+<text x="500" y="332" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">NOT NULL</text>
+<text x="785" y="332" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">High</text>
+<rect x="33" y="343" width="934" height="34" fill="#eef3f8"/>
+<text x="48" y="366" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">low_price</text>
+<text x="272" y="366" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">DECIMAL(18,8)</text>
+<text x="500" y="366" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">NOT NULL</text>
+<text x="785" y="366" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Low</text>
+<text x="48" y="400" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">close_price</text>
+<text x="272" y="400" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">DECIMAL(18,8)</text>
+<text x="500" y="400" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">NOT NULL</text>
+<text x="785" y="400" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Close</text>
+<rect x="33" y="411" width="934" height="34" fill="#eef3f8"/>
+<text x="48" y="434" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">tick_volume</text>
+<text x="272" y="434" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">BIGINT</text>
+<text x="500" y="434" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Nullable</text>
+<text x="785" y="434" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Tick count</text>
+<text x="48" y="468" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">spread</text>
+<text x="272" y="468" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">INT</text>
+<text x="500" y="468" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Nullable</text>
+<text x="785" y="468" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Spread</text>
+<rect x="33" y="479" width="934" height="34" fill="#eef3f8"/>
+<text x="48" y="502" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">real_volume</text>
+<text x="272" y="502" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">BIGINT</text>
+<text x="500" y="502" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Nullable</text>
+<text x="785" y="502" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Reported real volume</text>
+<text x="48" y="536" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">source</text>
+<text x="272" y="536" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">VARCHAR(50)</text>
+<text x="500" y="536" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Nullable, default MT5</text>
+<text x="785" y="536" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Origin label</text>
+<rect x="33" y="547" width="934" height="34" fill="#eef3f8"/>
+<text x="48" y="570" font-size="16" font-weight="400" fill="#15324d" text-anchor="start">created_at</text>
+<text x="272" y="570" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">TIMESTAMP</text>
+<text x="500" y="570" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Default CURRENT_TIMESTAMP</text>
+<text x="785" y="570" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Insertion time</text>
+<text x="32" y="621" font-size="17" font-weight="700" fill="#176b64" text-anchor="start">1.  uq_market_candle  UNIQUE (symbol, timeframe, timestamp_utc)</text>
+<text x="32" y="649" font-size="17" font-weight="400" fill="#334b60" text-anchor="start">idx_symbol_timeframe_timestamp  INDEX (symbol, timeframe, timestamp_utc)</text>
+<text x="32" y="683" font-size="16" font-weight="400" fill="#52677a" text-anchor="start">No foreign keys or additional tables are defined in the implemented schema.</text>
+</g></svg>

@@ -1,0 +1,382 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+import MarketDataDemo from '../../components/MarketDataDemo.astro';
+import MarketDataAggregation from '../../components/MarketDataAggregation.astro';
+
+const assets = import.meta.env.BASE_URL + 'projects/market-data-platform/';
+const repo = 'https://github.com/c-lorentzen/market-data-platform-public';
+const docs = repo + '/blob/a3583b3174c928de92e2c283d92a69e785b4d8fa/docs/';
+const metrics = [
+  { value: '159/159', label: 'Passing offline regression tests' },
+  { value: '21', label: 'Supported timeframe definitions' },
+  { value: '5,400', label: 'Deterministic synthetic candles' },
+  { value: '1,080', label: 'Reconstructed H1 parent candles' },
+  { value: '12/12', label: 'Byte-identical data and result files' },
+  { value: '149', label: 'Verified release files' },
+];
+---
+
+<BaseLayout
+  title="Market Data Platform | Cristhian Lorentzen"
+  description="A Python and MySQL engineering case study in market-data integrity, multi-timeframe analytics, temporal validation and reproducible quantitative research."
+>
+  <article class="container">
+    <a href="/#projects">← Back to projects</a>
+    <h1>Market Data Platform (MDP)</h1>
+    <strong>Financial Data Engineering, Quantitative Analytics &amp; Reproducible Research</strong>
+    <p class="lead">
+      I developed a modular Python and MySQL platform that acquires, validates and
+      analyzes multi-timeframe market data and evaluates experimental strategies
+      through chronological simulation.
+    </p>
+    <p>
+      This combines systems engineering, software and data engineering, and applied
+      statistics to preserve temporal integrity and reproducibility in research.
+    </p>
+    <nav aria-label="Market Data Platform project resources">
+      <a class="button primary" href="#demonstration">Explore interactive demo ↓</a>
+      <a class="button secondary" href={repo}>View on GitHub</a>
+      <a href={docs + 'system-architecture.md'}>System architecture</a>
+      <a href={docs + 'database-architecture.md'}>Database architecture</a>
+      <a href={docs + 'quantitative-methodology.md'}>Quantitative methodology</a>
+      <a href={docs + 'technical-validation.md'}>Technical validation</a>
+      <a href={docs + 'architecture-decisions.md'}>Architecture decisions</a>
+      <a href={docs + 'offline-demonstration.md'}>Offline demonstration</a>
+    </nav>
+    <p><strong>Stack</strong> · Python, pandas, NumPy, MySQL, optional MetaTrader 5, Matplotlib,
+      mplfinance, ReportLab, unittest and SHA-256.</p>
+    <dl class="metrics">
+      {metrics.map(({ value, label }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <MarketDataDemo {assets} />
+
+    <h2 id="architecture">System architecture</h2>
+    <p>
+      Optional MetaTrader 5 acquisition, MySQL persistence and a configurable Python
+      controller form a pipeline from validated observations to analytical reports.
+      Shared candle data and verified research caches support reproducible analysis.
+    </p>
+    <ProjectFigure src={assets + 'system_architecture.svg'} width={1000} height={796}
+      alt="Logical components connecting MetaTrader 5, MySQL, shared temporal rules, analytical modules and research artifacts.">
+      Conceptual system architecture showing the implemented layers and shared rules.
+    </ProjectFigure>
+    <details>
+      <summary>Architecture documentation</summary>
+      <p>
+        The controller plans bounded UTC windows, coordinates synchronization and
+        shares pandas DataFrames with reusable feature and market-structure
+        modules. Research workflows evaluate experimental rules and verify cached
+        artifacts. Reporting modules produce structured results, CSV and PDF
+        exports, and analytical plots.
+      </p>
+    </details>
+
+    <h2 id="data-engineering">Data engineering and database architecture</h2>
+    <p>
+      A shared registry defines 21 timeframes. Exact UTC timestamp grids and
+      closed-candle rules protect temporal alignment. Each H1 candle aggregates
+      four M15 candles, and each aligned M15 interval contains three M5 intervals.
+    </p>
+    <MarketDataAggregation />
+    <p>
+      The MySQL repository uses a 13-column candle table, composite candle identity
+      and parameterized batch upserts. Quality diagnostics flag gaps, duplicates,
+      missing values and invalid OHLC relationships.
+    </p>
+    <details>
+      <summary>Acquisition and database documentation</summary>
+      <p>
+        The MT5 adapter normalizes OHLCV observations and filters unfinished
+        candles by default. Incremental synchronization probes unobserved spans,
+        reuses stored observations and queries half-open UTC intervals.
+      </p>
+      <ProjectFigure src={assets + 'market_data_pipeline.svg'} width={1000} height={844}
+        alt="Workflow from acquisition and UTC normalization through closed-candle filtering, upsert, historical reads and validation.">
+        Quality inspection and parent-child reconstruction are independent diagnostic workflows.
+      </ProjectFigure>
+      <p>
+        The composite unique key <code>(symbol, timeframe, timestamp_utc)</code>
+        establishes natural candle identity alongside a surrogate primary key.
+        A secondary index covers the same ordered columns for timestamp queries.
+        Batch upserts update colliding observations; prices use <code>DECIMAL(18,8)</code>.
+        Candle opens are normalized to UTC before persistence.
+      </p>
+      <ProjectFigure src={assets + 'market_candles_erd.svg'} width={1000} height={710}
+        alt="The market_candles table showing 13 columns, data types, primary key, composite unique constraint and secondary index.">
+        Implemented relational storage design.
+      </ProjectFigure>
+    </details>
+    <details>
+      <summary>Aggregation methodology and original diagram</summary>
+      <p>
+        The registry also handles calendar-aware monthly boundaries.
+        Aggregation requires the exact ordered child timestamp grid. A parent uses
+        the first open, maximum high, minimum low, last close and summed tick volume.
+        Count checks alone cannot establish temporal alignment.
+      </p>
+      <ProjectFigure src={assets + 'multi_timeframe_aggregation.svg'} width={640} height={650}
+        alt="Four illustrative M15 candles on an exact UTC grid reconstructed into one H1 candle.">
+        Original conceptual OHLCV reconstruction of four 15-minute candles into one hour.
+      </ProjectFigure>
+    </details>
+
+    <h2 id="methodology">Quantitative methodology</h2>
+    <p>
+      Regression channels, swing pivots and support/resistance zones describe
+      market structure. Chronological walk-forward evaluation separates training
+      information from subsequent test windows and reports simulated outcomes
+      in risk units (R).
+    </p>
+    <ProjectFigure src={assets + 'walk_forward_timeline.svg'} width={640} height={665}
+      alt="Illustrative rolling chronological train and test windows, with candle close and outcome availability boundaries.">
+      Conceptual walk-forward schedule. The illustrated window lengths are examples.
+    </ProjectFigure>
+    <details>
+      <summary>Regression channels and support/resistance methodology</summary>
+      <p>
+        Swing pivots identify local extrema using neighboring candles and become
+        available after their right-hand confirmation window closes. Ordinary least
+        squares fits pivot lows for ascending channels or pivot highs for descending
+        channels. An empirical quantile (90% by default) of positive opposite-pivot
+        distances estimates the parallel boundary.
+      </p>
+      <p>
+        R² measures the fit of regression anchors. Channel ranking also uses
+        containment, boundary touches and normalized slope. Support and resistance
+        cluster pivot prices into zones with adaptive widths informed by median
+        candle range. Predictive accuracy remains unverified.
+      </p>
+      <ProjectFigure src={assets + 'swing_pivots_channel.svg'} width={640} height={655}
+        alt="Illustrative ascending channel fitted through swing lows with opposite pivot highs estimating channel width.">
+        Conceptual regression channel geometry and pivot confirmation.
+      </ProjectFigure>
+    </details>
+    <details>
+      <summary>Temporal integrity and risk metrics</summary>
+      <p>
+        Historical decisions use fresh, completed information available as of
+        the decision cutoff. Higher-timeframe context and outcome-dependent
+        selection likewise use only observations available at that time.
+      </p>
+      <p>
+        One R represents initial price risk. Cumulative R adds numeric outcomes,
+        while signed drawdown measures deviation from the running peak, including
+        the initial zero-R baseline. These experimental statistics assume
+        candle-level execution and comparable risk units.
+      </p>
+    </details>
+
+    <h2 id="efficiency">Computational efficiency and provenance</h2>
+    <p>
+      Incremental synchronization and shared candle loading limit repeated reads.
+      Verified caches preserve configuration, data fingerprints and artifact
+      integrity for reproducible research.
+    </p>
+    <details>
+      <summary>Cache architecture and measured verification overhead</summary>
+      <p>
+        Reusable analytical computations avoid repeated feature derivation.
+        Research caches capture consumed candle-read fingerprints, dataset and
+        workload hashes, configuration and runtime identity. Verified readers
+        reject incompatible or altered artifacts.
+      </p>
+      <ProjectFigure src={assets + 'cache_provenance_workflow.svg'} width={640} height={750}
+        alt="Cache provenance workflow checking configuration, input fingerprints, artifact hashes and compatibility before accepting a snapshot.">
+        Conceptual cache verification workflow for reproducible research.
+      </ProjectFigure>
+      <p>
+        Across 15 repetitions of a synthetic 500-row cache, median reads took
+        <strong>23.068 ms</strong> with verification and <strong>1.920 ms</strong>
+        unchecked. This measures verification overhead. The historical end-to-end
+        benefit of avoiding full pipeline reconstruction remains unmeasured.
+      </p>
+    </details>
+
+    <h2 id="reliability">Software reliability and security</h2>
+    <p>
+      Regression testing covers data integrity, temporal availability, cache
+      provenance and conservative simulation outcomes. Isolated release verification
+      confirmed 20 dependency pins and successful installation.
+    </p>
+    <p>
+      A targeted Pillow upgrade resolved all verified critical and high advisory
+      matches. One moderate ImageMath process-crash advisory remains.
+    </p>
+    <details>
+      <summary>Reliability, security and privacy documentation</summary>
+      <p>
+        Exact future-candle grids reject incomplete outcome windows. If a candle
+        touches a simulated stop and target, conservative stop-first resolution
+        records ambiguity and accounts for the assumed loss.
+      </p>
+      <p>
+        The isolated installation passed <code>pip check</code>. The residual
+        advisory is <a href="https://github.com/advisories/GHSA-rr9w-vmjp-9cg9">GHSA-rr9w-vmjp-9cg9</a>.
+        Local execution and source distribution are conditionally accepted with
+        trusted generated charts, exclusion of untrusted image processing and
+        ImageMath, and patch monitoring.
+      </p>
+      <p>
+        Release preparation separated private observations and local configuration
+        from the verified source and synthetic assets. The static portfolio requires
+        only image and JSON assets, with no Python runtime or market-service credentials.
+      </p>
+    </details>
+
+    <h2 id="verification">Technical validation</h2>
+    <p>
+      Nine analytical demonstrations reproduced the 12 data and result files byte
+      for byte. Isolated regeneration took <strong>6.34 seconds</strong>, and
+      the verified demonstration bundle occupies approximately <strong>503 KiB</strong>.
+    </p>
+    <details>
+      <summary>Verified engineering accomplishments and test conditions</summary>
+      <ul>
+        <li>159/159 automated tests passed in 13.877 seconds under isolated Windows
+          AMD64, CPython 3.13.7 verification with offline synthetic and mocked inputs.</li>
+        <li>5,400 deterministic candles include 4,320 M15 children and 1,080
+          reconstructed H1 parents across three fictional profiles. The 21 timeframe
+          definitions describe implementation scope.</li>
+        <li>The retained 13-file JSON bundle totals 514,783 bytes. Manifest timing
+          values can differ. The 6.34-second regeneration used the documented isolated conditions.</li>
+        <li>149 verified release files matched the approved inventory fingerprint.
+          A fresh temporary environment installed the pinned dependencies in
+          21.447 seconds using cached compatible wheels.</li>
+        <li>Verified cache evaluation covered seven synthetic rules and 21 folds,
+          including valid empty selections.</li>
+      </ul>
+    </details>
+
+    <h2 id="limitations">Limitations and future development</h2>
+    <p>
+      Bounded service integration established acquisition and repeat reuse.
+      Broader live coverage, market-session completeness, production throughput
+      and cross-platform reproducibility remain unverified.
+    </p>
+    <p>
+      Experimental models use fictional continuous UTC prices. Simulations omit
+      actual intrabar order, transaction costs, liquidity and slippage; profitability
+      remains unverified. Statistical validation, tick replay, model training and
+      production execution are deferred.
+    </p>
+    <p>
+      Project attribution: Cristhian Lorentzen. Charts use Matplotlib and mplfinance.
+      <a href={assets + 'LICENSE'}>MIT license</a> ·
+      <a href={assets + 'THIRD_PARTY_NOTICES.md'}>Third-party notices</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    max-width: 52rem;
+    padding-block: clamp(2rem, 5vw, 5rem);
+    color: var(--color-secondary);
+    line-height: 1.7;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+  }
+
+  h1, h2, strong {
+    color: var(--color-text);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin: 0.5em 0;
+  }
+
+  h2 {
+    margin: 2em 0 0.5em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .lead {
+    font-size: 1.2em;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-block: 1.5rem;
+  }
+
+  .metrics > div {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.65rem, 2vw, 1rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: white;
+  }
+
+  .metrics dt {
+    order: 1;
+    font-size: clamp(0.8125rem, 2vw, 0.9375rem);
+    line-height: 1.5;
+  }
+
+  .metrics dd {
+    margin: 0;
+    color: var(--color-accent);
+    font: 750 clamp(1.5rem, 3vw, 2rem) / 1.3 var(--font-display);
+  }
+
+  @media (min-width: 38rem) {
+    .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  a {
+    font-weight: 600;
+  }
+
+  ul {
+    padding-inline-start: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.75em;
+  }
+
+  details {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: white;
+    margin-block: 0.75rem;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  details[open] > summary {
+    margin-bottom: 0.75rem;
+  }
+</style>

@@ -1,0 +1,291 @@
+---
+import ProjectFigure from './ProjectFigure.astro';
+
+interface Props {
+  assets: string;
+}
+
+const { assets } = Astro.props;
+---
+
+<section id="demonstration" aria-labelledby="demonstration-title">
+  <h2 id="demonstration-title">Synthetic analytical demonstration</h2>
+  <p class="demo-intro">
+    Three fictional price profiles · nine offline Python research reports.
+  </p>
+  <div id="mdp-dashboard" data-source={assets + 'demo/'} hidden>
+    <div class="selectors">
+      <label>Market profile
+        <select id="mdp-profile" disabled></select>
+      </label>
+      <label>Analysis mode
+        <select id="mdp-mode" disabled></select>
+      </label>
+      <label>Timeframe
+        <select id="mdp-timeframe" disabled></select>
+      </label>
+    </div>
+    <p id="mdp-status" role="status" class="small">Loading demonstration…</p>
+    <button id="mdp-retry" class="button secondary" type="button" hidden>Retry loading</button>
+    <div id="mdp-results" inert>
+      <div class="chart-card">
+        <div class="chart-heading">
+          <h3>OHLC candles · UTC</h3>
+          <span id="mdp-visible" class="small"></span>
+        </div>
+        <svg id="mdp-candles" class="candle-chart" role="img" aria-label="Synthetic OHLC chart. Use the window and candle inspection controls to explore prices."></svg>
+        <div class="chart-legend small">
+          <span><i class="legend-up"></i> Rising (hollow)</span>
+          <span><i class="legend-down"></i> Falling (filled)</span>
+        </div>
+        <fieldset id="mdp-layers">
+          <legend>Chart layers</legend>
+          <label><input id="mdp-channels" type="checkbox" checked /> Channel boundaries</label>
+          <label><input id="mdp-zones" type="checkbox" checked /> Support / resistance</label>
+          <label><input id="mdp-entries" type="checkbox" checked /> Trade entry times</label>
+        </fieldset>
+        <div class="chart-controls">
+          <button id="mdp-zoom-in" class="button secondary" type="button">Zoom in</button>
+          <button id="mdp-zoom-out" class="button secondary" type="button">Zoom out</button>
+          <button id="mdp-reset" class="button secondary" type="button">Reset view</button>
+        </div>
+        <label class="range-label">Navigate candle window
+          <input id="mdp-pan" type="range" min="0" max="0" value="0" />
+        </label>
+        <label class="range-label">Inspect candle
+          <input id="mdp-inspect" type="range" min="0" max="0" value="0" aria-describedby="mdp-candle-time mdp-candle-values" />
+        </label>
+        <div class="inspection">
+          <p id="mdp-candle-time" class="small"></p>
+          <dl id="mdp-candle-values" class="candle-values"></dl>
+        </div>
+        <p class="small">Hover, tap or use the inspection slider to read a candle. Zoom and navigate with the controls above.</p>
+        <details class="window-details">
+          <summary>Chart window and overlay notes</summary>
+          <p id="mdp-scope" class="small"></p>
+          <p id="mdp-layer-note" class="small"></p>
+        </details>
+      </div>
+      <section id="mdp-equity-section" aria-labelledby="mdp-equity-title" hidden>
+        <h3 id="mdp-equity-title">Experimental cumulative R</h3>
+        <p id="mdp-equity-note" class="small"></p>
+        <svg id="mdp-equity" class="equity-chart" role="img" aria-label="Cumulative risk-normalized simulated outcomes by recorded closed-trade order."></svg>
+        <details id="mdp-trade-details" hidden>
+          <summary>Recorded closed trades</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Recorded trade results table">
+            <table>
+              <thead><tr><th scope="col">Trade</th><th scope="col">Entry (UTC)</th><th scope="col">Outcome</th><th scope="col">R</th><th scope="col">Cumulative R</th><th scope="col">Drawdown R</th></tr></thead>
+              <tbody id="mdp-trades"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <details class="analytical-results">
+        <summary>Recorded analytical results and metrics</summary>
+        <dl id="mdp-metrics" class="metric-grid"></dl>
+        <div id="mdp-overlay-details" class="detail-grid"></div>
+      </details>
+      <details class="provenance">
+        <summary>Source, validation and limitations</summary>
+        <p id="mdp-provenance"></p>
+        <ul id="mdp-warnings"></ul>
+      </details>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to explore the interactive reports. The original static examples remain available below.</p></noscript>
+  <details id="mdp-static" open>
+    <summary>Original static analytical examples</summary>
+    <ProjectFigure src={assets + 'synthetic_channel_levels.png'} width={1350} height={900}
+      alt="Fictional H1 candlestick sequence with a descending regression channel and horizontal support and resistance zones.">
+      Range-profile quick analysis. The 60-bar H1 channel and zones derive from the 120-bar analytical window.
+    </ProjectFigure>
+    <ProjectFigure src={assets + 'synthetic_equity_curve.svg'} width={720} height={360}
+      alt="Cumulative simulated R over 20 closed trades in the fictional range profile, with no execution costs modeled.">
+      Experimental range-profile walk-forward simulation in risk units (R). The rising and falling profiles generated zero closed trades.
+    </ProjectFigure>
+  </details>
+</section>
+
+<script>
+  const dashboard = document.querySelector<HTMLElement>('#mdp-dashboard');
+  if (dashboard) {
+    // Reserve the responsive chart layout before the lazy request starts.
+    dashboard.hidden = false;
+    document.querySelector<HTMLDetailsElement>('#mdp-static')!.open = false;
+    const initialize = () => {
+      import('../scripts/market-data-dashboard').then(({ initializeDashboard }) => {
+        initializeDashboard(dashboard);
+      }).catch(() => {
+        dashboard.querySelector('#mdp-status')!.textContent = 'Interactive dashboard unavailable. Reload the page or explore the static examples.';
+        dashboard.querySelector<HTMLElement>('#mdp-results')!.hidden = true;
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          initialize();
+        }
+      }, { rootMargin: '300px' });
+      observer.observe(document.getElementById('demonstration')!);
+    } else {
+      initialize();
+    }
+  }
+</script>
+
+<style>
+  h2 {
+    margin: 1.5em 0 0.5em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    color: var(--color-text);
+    font: 700 clamp(1.5rem, 3vw, 2rem) / 1.15 var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .demo-intro { margin-block: 0.5rem 1rem; }
+
+  #mdp-dashboard {
+    padding: clamp(0.65rem, 2vw, 1.25rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: white;
+    margin-block: 1rem;
+    min-width: 0;
+  }
+
+  .chart-heading, .chart-controls, .chart-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .chart-heading {
+    justify-content: space-between;
+  }
+  h3 {
+    color: var(--color-text);
+    font-family: var(--font-display);
+  }
+  h3 { font-size: 1.125rem; margin-block: 1rem 0.5rem; line-height: 1.3; }
+  .chart-heading h3 { margin: 0 0 0.25rem; }
+  .small { font-size: 0.875rem; line-height: 1.5; }
+  .selectors, .metric-grid, .detail-grid, .candle-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.75rem;
+  }
+  .selectors {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .selectors label:first-child { grid-column: 1 / -1; }
+  #mdp-status { margin-block: 0.5rem; }
+  #mdp-dashboard[data-ready='true'] #mdp-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #mdp-results { margin-top: 0.6rem; }
+  #mdp-results[inert] {
+    visibility: hidden;
+  }
+  #mdp-results[inert] .chart-card,
+  #mdp-results[inert] .candle-chart {
+    visibility: visible;
+  }
+  #mdp-results[inert] .chart-card > :not(.candle-chart) {
+    visibility: hidden;
+  }
+  #mdp-results[inert] .candle-chart :global(*) {
+    visibility: hidden;
+  }
+  @media (min-width: 38rem) {
+    .selectors {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .selectors label:first-child { grid-column: auto; }
+  }
+  label { font-size: 0.875rem; font-weight: 600; display: block; min-width: 0; }
+  select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+    color: var(--color-text);
+    border: 1px solid #94a3b8;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    background: var(--color-background);
+  }
+  .chart-card {
+    padding: clamp(0.5rem, 1.4vw, 1rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    min-width: 0;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.5rem 0 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    min-inline-size: 0;
+  }
+  legend { font-size: 0.8125rem; }
+  fieldset label { display: flex; align-items: center; min-height: 36px; gap: 0.35rem; }
+  input { accent-color: var(--color-accent); }
+  .candle-chart, .equity-chart {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 40vw, 24rem);
+    background: #f5f8fb;
+    border-radius: 0.25rem;
+  }
+  .equity-chart { height: clamp(14rem, 32vw, 19rem); }
+  .chart-legend { margin-block: 0.5rem; }
+  .chart-legend i {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.95rem;
+    border: 2px solid #137c74;
+    vertical-align: middle;
+  }
+  .chart-legend .legend-down { border-color: #a6531c; background: #a6531c; }
+  .chart-controls .button { font-size: 0.875rem; padding: 0.5em 0.8em; }
+  .range-label { margin-top: 0.75rem; }
+  input[type='range'] { display: block; width: 100%; min-height: 32px; margin: 0; }
+  .inspection { margin-top: 0.75rem; border-top: 1px solid var(--color-border); }
+  .candle-values { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); gap: 0.5rem; }
+  .metric-grid :global(div), .detail-grid :global(article) {
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    min-width: 0;
+  }
+  :global(#mdp-dashboard dl) { margin-block: 0.5rem; }
+  :global(#mdp-dashboard dt) { font-size: 0.8125rem; }
+  :global(#mdp-dashboard dd) { margin: 0; font-size: 1rem; font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; }
+  .detail-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-block: 1rem; }
+  .detail-grid :global(h4) { margin: 0 0 0.5rem; font-size: 0.9375rem; color: var(--color-text); }
+  .detail-grid :global(p) { font-size: 0.875rem; margin: 0.25rem 0; }
+  summary { cursor: pointer; font-weight: 600; color: var(--color-accent); }
+  .window-details, .analytical-results {
+    margin-block: 1rem 0;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.75rem;
+  }
+  .provenance { margin-block: 1rem 0; font-size: 0.875rem; }
+  .provenance ul { padding-inline-start: 1.25rem; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.8125rem; margin-block: 0.5rem; }
+  th, :global(#mdp-trades td) { padding: 0.5rem; border-bottom: 1px solid var(--color-border); text-align: left; }
+  [hidden] { display: none !important; }
+</style>

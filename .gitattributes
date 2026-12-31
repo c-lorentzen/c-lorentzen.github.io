@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve verified Market Data Platform asset bytes across checkouts.
+public/projects/market-data-platform/** -text

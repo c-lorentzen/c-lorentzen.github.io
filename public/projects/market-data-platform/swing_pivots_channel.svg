@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="655" viewBox="0 0 640 655" role="img" aria-labelledby="title desc">
+  <title id="title">Swing pivots and regression channel geometry</title>
+  <desc id="desc">Illustrative ascending price sequence with swing lows used as regression anchors, opposite pivot highs, positive distance to the fitted base line and parallel upper boundary. A pivot needs its right-hand confirmation window.</desc>
+  <rect width="640" height="655" fill="#f5f8fb"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#15324d">
+    <text x="25" y="39" font-size="28" font-weight="700">Swing pivots and channel geometry</text>
+    <text x="25" y="68" font-size="18" fill="#52677a">Conceptual · ascending channel, illustrative prices</text>
+    <rect x="25" y="93" width="590" height="331" rx="10" fill="#fff" stroke="#bfd0df"/>
+    <g stroke="#dce5ee" stroke-width="1"><path d="M65 150 H591 M65 210 H591 M65 270 H591 M65 330 H591"/></g>
+    <path d="M65 117 V379 H591" fill="none" stroke="#52677a" stroke-width="1.6"/>
+    <text x="31" y="109" font-size="16" fill="#52677a">Price</text>
+    <text x="424" y="405" font-size="18" fill="#52677a">Candle index x</text>
+    <path d="M76 233 L585 111 L585 249 L76 371 Z" fill="#e5f3f0" opacity="0.75"/>
+    <path d="M76 371 L585 249 M76 233 L585 111" fill="none" stroke="#168078" stroke-width="3"/>
+    <path d="M76 303 L127 359 L178 208 L229 334 L280 183 L331 310 L382 159 L433 285 L484 135 L535 261 L585 191" fill="none" stroke="#15324d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#168078" stroke="#fff" stroke-width="2"><circle cx="127" cy="359" r="6"/><circle cx="229" cy="334" r="6"/><circle cx="331" cy="310" r="6"/><circle cx="433" cy="285" r="6"/><circle cx="535" cy="261" r="6"/></g>
+    <g fill="#b36b32" stroke="#fff" stroke-width="2"><circle cx="178" cy="208" r="6"/><circle cx="280" cy="183" r="6"/><circle cx="382" cy="159" r="6"/><circle cx="484" cy="135" r="6"/></g>
+    <path d="M382 159 V298" stroke="#b36b32" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="390" y="213" width="91" height="29" rx="4" fill="#fff" stroke="#e1c4aa"/><text x="401" y="233" font-size="17" fill="#945323">distance d</text>
+    <rect x="75" y="101" width="192" height="31" rx="5" fill="#edf5fb"/><text x="88" y="123" font-size="17">Upper = base + width</text>
+    <path d="M207 132 L245 193" stroke="#52677a" stroke-width="1.4"/>
+    <rect x="389" y="330" width="188" height="31" rx="5" fill="#e5f3f0"/><text x="401" y="352" font-size="17">Lower = base mx + b</text>
+    <path d="M472 330 L484 273" stroke="#52677a" stroke-width="1.4"/>
+    <rect x="25" y="444" width="590" height="114" rx="8" fill="#fff" stroke="#bfd0df"/>
+    <circle cx="48" cy="470" r="6" fill="#168078"/><text x="65" y="476" font-size="18">Pivot lows (local minima) anchor the fit.</text>
+    <circle cx="48" cy="504" r="6" fill="#b36b32"/><text x="65" y="510" font-size="18">Pivot highs (local maxima) provide distances.</text>
+    <text x="43" y="542" font-size="18" font-weight="700">Width = quantile of distances (default 90%).</text>
+    <rect x="25" y="578" width="590" height="52" rx="8" fill="#edf5fb" stroke="#bfd0df"/>
+    <text x="43" y="601" font-size="17" font-weight="700">Pivot confirmation requires the full right window.</text>
+    <text x="43" y="621" font-size="16" fill="#52677a">Only closed candles can confirm historical decisions.</text>
+  </g>
+</svg>

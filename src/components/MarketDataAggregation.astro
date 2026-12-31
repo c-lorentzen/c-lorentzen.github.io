@@ -1,0 +1,86 @@
+---
+import range from '../../public/projects/market-data-platform/demo/synthetic_range_v1.json';
+
+// A recorded example from the approved fixed-seed range profile.
+const parent = range.timeframes.H1[0];
+const children = range.timeframes.M15.slice(0, 4);
+const parentValues = [
+  { label: 'First open', value: Number(parent[1]).toFixed(5) },
+  { label: 'Highest high', value: Number(parent[2]).toFixed(5) },
+  { label: 'Lowest low', value: Number(parent[3]).toFixed(5) },
+  { label: 'Last close', value: Number(parent[4]).toFixed(5) },
+  { label: 'Summed tick volume', value: parent[5] },
+];
+---
+
+<figure class="aggregation">
+  <figcaption>
+    <strong>One hour, three aligned timeframes</strong>
+    <span>Fictional range profile · January 1, 2024 · 00:00–01:00 UTC</span>
+  </figcaption>
+  <div class="timeline" role="img" aria-label="One H1 candle spans the hour from 00:00 to 01:00 UTC. Its four recorded M15 children open at 00:00, 00:15, 00:30 and 00:45. Each 15-minute interval contains three conceptual five-minute intervals, for twelve M5 intervals in the hour.">
+    <div class="row-caption">H1 · 1 candle</div>
+    <div class="parent">60 minutes</div>
+    <div class="row-caption">M15 · 4 recorded candles</div>
+    <div class="children">
+      {children.map(child => <span>{String(child[0]).slice(11, 16)}</span>)}
+    </div>
+    <div class="row-caption">M5 · 12 conceptual intervals</div>
+    <div class="children intervals" aria-hidden="true">
+      {children.map(() => (
+        <div class="interval-group">
+          <span></span><span></span><span></span>
+        </div>
+      ))}
+    </div>
+    <div class="range"><span>00:00</span><span>01:00 UTC</span></div>
+  </div>
+  <p class="small">Each M15 candle spans three M5 intervals. The verified bundle exports H1 and M15 data; M5 slots illustrate timing only.</p>
+  <p class="small"><strong>Recorded H1 reconstruction</strong></p>
+  <dl class="ohlcv">
+    {parentValues.map(({ label, value }) => (
+      <div><dt>{label}</dt><dd>{value}</dd></div>
+    ))}
+  </dl>
+  <p class="small">Validate the exact child timestamp grid before aggregating. The H1 candle becomes available at 01:00 UTC.</p>
+</figure>
+
+<style>
+  .aggregation {
+    margin: 1.5rem 0;
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: #f5f8fb;
+    color: var(--color-text);
+  }
+  figcaption { margin-bottom: 0.75rem; }
+  figcaption strong { display: block; font: 750 clamp(1.125rem, 2.5vw, 1.375rem) / 1.3 var(--font-display); }
+  figcaption span, .small { font-size: 0.875rem; line-height: 1.5; color: var(--color-secondary); }
+  .timeline { display: grid; gap: 0.35rem; }
+  .row-caption { font-size: 0.8125rem; font-weight: 600; margin-top: 0.3rem; }
+  .parent, .children > span {
+    border-radius: 0.25rem;
+    text-align: center;
+    padding: 0.55rem 0.1rem;
+    font-size: clamp(0.75rem, 2vw, 0.9375rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .parent { background: var(--color-text); color: white; }
+  .children { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; }
+  .children > span { background: #dceef4; border: 1px solid #97b9d0; }
+  .interval-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.15rem; }
+  .interval-group > span { height: 1.4rem; border: 1px dashed #7895ad; background: white; border-radius: 0.15rem; }
+  .range { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-secondary); }
+  .small { margin: 0.75rem 0 0; }
+  .ohlcv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+  .ohlcv > div { background: white; padding: 0.5rem; border: 1px solid var(--color-border); border-radius: 0.35rem; }
+  dt { font-size: 0.75rem; color: var(--color-secondary); }
+  dd { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 0.9375rem; margin: 0; }
+</style>

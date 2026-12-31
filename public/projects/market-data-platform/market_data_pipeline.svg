@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="844" viewBox="0 0 1000 844" role="img" aria-labelledby="title desc">
+<title id="title">Market data acquisition and processing pipeline</title><desc id="desc">Sequential acquisition, UTC normalization, closed filtering, upsert and research reads; independent data-quality and aggregation checks.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52677a"/></marker><marker id="tealArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#168078"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="43" font-size="30" font-weight="700" fill="#15324d" text-anchor="start">Market data acquisition &amp; processing</text>
+<text x="32" y="70" font-size="17" font-weight="400" fill="#52677a" text-anchor="start">Implemented workflows | UTC candle identity through to research outputs</text>
+<rect x="32" y="108" width="565" height="84" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="46" y="135" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Select acquisition scope</text>
+<text x="46" y="159" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Symbol, timeframe, count or date range</text>
+<text x="46" y="179" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Explicit parent-child windows supported</text>
+<rect x="32" y="216" width="565" height="84" rx="9" fill="#edf5fb" stroke="#8ab0cb" stroke-width="1.5"/>
+<text x="46" y="243" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Acquire data from MT5</text>
+<text x="46" y="267" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">copy_rates_from_pos / copy_rates_range</text>
+<text x="46" y="287" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Position 1 default for recent candles</text>
+<rect x="32" y="324" width="565" height="84" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="46" y="351" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Standardize and filter</text>
+<text x="46" y="375" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">UTC open timestamps, OHLCV and source</text>
+<text x="46" y="395" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Half-open range; retain fully closed candles</text>
+<rect x="32" y="432" width="565" height="84" rx="9" fill="#edf5fb" stroke="#8ab0cb" stroke-width="1.5"/>
+<text x="46" y="459" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Persist in MySQL</text>
+<text x="46" y="483" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Required-column conversion and batch upsert</text>
+<text x="46" y="503" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Unique symbol + timeframe + timestamp</text>
+<rect x="32" y="540" width="565" height="84" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="46" y="567" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Retrieve historical inputs</text>
+<text x="46" y="591" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Date-range and as-of analytical loaders</text>
+<text x="46" y="611" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Closed-only availability at the cutoff</text>
+<rect x="32" y="648" width="565" height="84" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="46" y="675" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Analyze and export</text>
+<text x="46" y="699" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Features, structure, backtests, cache</text>
+<text x="46" y="719" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Reports and experimental ML-ready datasets</text>
+<path d="M 314 192 V 216" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 314 300 V 324" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 314 408 V 432" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 314 516 V 540" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 314 624 V 648" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="665" y="220" width="303" height="112" rx="9" fill="#e8f6f2" stroke="#8dc0b6" stroke-width="1.5"/>
+<text x="679" y="247" font-size="19" font-weight="700" fill="#176b64" text-anchor="start">Shared registry</text>
+<text x="679" y="271" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Validate timeframe labels</text>
+<text x="679" y="291" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Fixed and calendar durations</text>
+<text x="679" y="311" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">UTC close-time calculation</text>
+<path d="M 665 276 H 632 V 366 H 597" fill="none" stroke="#168078" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#tealArrow)"/>
+<rect x="665" y="435" width="303" height="113" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="679" y="462" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Data quality checks</text>
+<text x="679" y="486" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">OHLC consistency, missing</text>
+<text x="679" y="506" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">values, duplicates and gaps</text>
+<text x="679" y="526" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Diagnostic read workflow</text>
+<rect x="665" y="595" width="303" height="113" rx="9" fill="#ffffff" stroke="#bfd0df" stroke-width="1.5"/>
+<text x="679" y="622" font-size="19" font-weight="700" fill="#15324d" text-anchor="start">Aggregation checks</text>
+<text x="679" y="646" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Exact expected child grid</text>
+<text x="679" y="666" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Reconstruct parent OHLCV</text>
+<text x="679" y="686" font-size="16" font-weight="400" fill="#334b60" text-anchor="start">Compare with stored parent</text>
+<path d="M 597 579 H 632 V 489 H 665" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 632 579 V 650 H 665" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 40 771 H 78" fill="none" stroke="#52677a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="90" y="777" font-size="16" font-weight="400" fill="#23364b" text-anchor="start">Processing / read path</text>
+<path d="M 330 771 H 368" fill="none" stroke="#168078" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#tealArrow)"/>
+<text x="380" y="777" font-size="16" font-weight="400" fill="#23364b" text-anchor="start">Shared rule</text>
+<text x="32" y="814" font-size="16" font-weight="400" fill="#52677a" text-anchor="start">Quality and aggregation are separate inspection workflows; the repository does not enforce all quality checks on writes.</text>
+</g></svg>
