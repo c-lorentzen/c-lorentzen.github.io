@@ -69,6 +69,23 @@ const projects = [
   </div>
 </section>
 
+<section id="academic-projects" class="academic-projects" aria-labelledby="academic-projects-title" tabindex="-1">
+  <div class="container">
+    <h2 id="academic-projects-title">Selected Academic Projects</h2>
+    <article class="academic-card" aria-labelledby="securepass-manager">
+      <div>
+        <strong>Python · Flask · SQLite · Cryptography · pytest</strong>
+        <h3 id="securepass-manager">SecurePass Manager</h3>
+        <p class="academic-context">Santa Fe College · Summer 2026 · Collaborative coursework</p>
+        <p>A Flask-based credential management application developed as part of a six-person software development team. My contributions focused on registration, database development, credential management, application integration, and automated testing.</p>
+        <a class="button secondary" href="/projects/securepass-manager/" aria-label="Read case study: SecurePass Manager">Read case study →</a>
+        <a href="https://github.com/c-lorentzen/securepass-manager" aria-label="GitHub repository: SecurePass Manager (access may be restricted)">GitHub repository</a>
+        <small class="repository-access">Access may be restricted.</small>
+      </div>
+    </article>
+  </div>
+</section>
+
 <style>
   section {
     padding-block: clamp(2rem, 4vw, 4rem);
@@ -125,6 +142,37 @@ const projects = [
     width: 100%;
     height: auto;
     min-width: 0;
+  }
+
+  .academic-projects {
+    padding-block: clamp(1.75rem, 3vw, 3rem);
+  }
+
+  .academic-projects h2 {
+    font-size: clamp(1.375rem, 2.25vw, 1.875rem);
+  }
+
+  .academic-card {
+    display: block;
+    max-width: 58rem;
+    padding: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .academic-card h3 {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+  }
+
+  .academic-card p {
+    margin-block: 0.5rem;
+  }
+
+  .academic-context {
+    font-size: 0.9375rem;
+  }
+
+  .repository-access {
+    display: block;
+    margin-top: 0.5rem;
   }
 
   @media (min-width: 60rem) {

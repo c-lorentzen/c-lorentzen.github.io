@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+
+const figures = '/projects/securepass-manager/';
+---
+
+<BaseLayout
+  title="SecurePass Manager | Cristhian Lorentzen"
+  description="A collaborative Flask and SQLite credential management prototype developed for CIS2619 at Santa Fe College."
+>
+  <article class="container">
+    <a href="/#academic-projects">← Back to selected academic projects</a>
+    <h1>SecurePass Manager</h1>
+    <strong>Selected Academic Projects</strong>
+    <p>Santa Fe College · Summer 2026 · CIS2619 — Designing Security Software</p>
+    <p>Role: Registration Developer and Application Integrator</p>
+    <nav aria-label="SecurePass Manager project resources">
+      <a class="button secondary" href="https://github.com/c-lorentzen/securepass-manager">GitHub repository</a>
+      <small>Access may be restricted.</small>
+    </nav>
+
+    <section aria-labelledby="overview-title">
+      <h2 id="overview-title">Project overview</h2>
+      <p>SecurePass Manager is a collaborative academic credential management application developed by a six-student team. The Flask application supports registration, authentication, credential search and management, and user-specific credential access through a SQLite database.</p>
+    </section>
+
+    <section aria-labelledby="contributions-title">
+      <h2 id="contributions-title">My contributions</h2>
+      <ul>
+        <li>Established the GitHub repository and initial project structure.</li>
+        <li>Developed registration, input validation, duplicate account checks, and SQLite user and credential database operations.</li>
+        <li>Implemented encrypted credential creation, editing, and deletion, including persistent encryption-key handling.</li>
+        <li>Integrated independently developed authentication, dashboard, and security components.</li>
+        <li>Developed registration tests, corrected integrated application tests, and validated the combined application through automated testing.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="architecture-title">
+      <h2 id="architecture-title">System architecture</h2>
+      <p>The Flask application connects its registration, authentication, dashboard, and credential management functionality with SQLite persistence and cryptographic utilities.</p>
+      <ProjectFigure src={figures + 'application-architecture.svg'} width={1120} height={720}
+        alt="Application architecture connecting the browser and Flask routes with templates, registration, authentication, security utilities, and SQLite.">
+        Flask coordinates server-rendered pages and application operations.
+      </ProjectFigure>
+      <ProjectFigure src={figures + 'database-erd.svg'} width={1120} height={620}
+        alt="SQLite entity relationship diagram linking users to password entries through a one-to-many relationship and user ID foreign key.">
+        Each credential entry belongs to a user through a foreign key.
+      </ProjectFigure>
+    </section>
+
+    <section aria-labelledby="demonstration-title">
+      <h2 id="demonstration-title">Application demonstration</h2>
+      <p>Users can register, sign in, search and view their credentials, and create, edit or delete stored entries.</p>
+      <div class="demonstration-grid">
+        <ProjectFigure src={figures + 'registration-or-login.png'} width={960} height={720}
+          alt="Create Account form with username, email, password confirmation, and password requirements.">
+          Registration and password validation.
+        </ProjectFigure>
+        <ProjectFigure src={figures + 'dashboard.png'} width={960} height={720}
+          alt="Dashboard with credential search, an add credential link, and fictional saved entries with masked passwords.">
+          Dashboard with fictional credentials.
+        </ProjectFigure>
+        <ProjectFigure src={figures + 'credential-management.png'} width={960} height={720}
+          alt="Add Credential form with website name, URL, username, password, and notes fields.">
+          Credential creation form.
+        </ProjectFigure>
+        <ProjectFigure src={figures + 'credential-details.png'} width={960} height={720}
+          alt="Fictional credential details with a masked password, show password control, and edit and delete actions.">
+          Credential details and management actions.
+        </ProjectFigure>
+      </div>
+    </section>
+
+    <section aria-labelledby="validation-title">
+      <h2 id="validation-title">Technical validation</h2>
+      <p>The integrated team application passed <strong>70 automated tests</strong> during the verified repository assessment. The suite covered registration, authentication, database operations, credential management, dashboard behavior, security utilities, and authorization restrictions.</p>
+      <p>The prototype implements password hashing, encrypted credential storage, session-based authentication, and user-specific access controls. It was developed for coursework and is unsuitable for production credential storage.</p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    max-width: 52rem;
+    padding-block: clamp(2rem, 5vw, 5rem);
+    color: var(--color-secondary);
+    line-height: 1.7;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+  }
+
+  h1, h2, strong {
+    color: var(--color-text);
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    margin: 0.5em 0;
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+
+  h2 {
+    margin: 2em 0 0.5em;
+    border-inline-start: 3px solid var(--color-accent);
+    padding-inline-start: 0.4em;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  a {
+    font-weight: 600;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  ul {
+    padding-inline-start: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.5em;
+  }
+
+  @media (min-width: 48rem) {
+    .demonstration-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space);
+    }
+  }
+</style>
