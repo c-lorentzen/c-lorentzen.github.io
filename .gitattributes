@@ -3,3 +3,6 @@
 
 # Preserve verified Market Data Platform asset bytes across checkouts.
 public/projects/market-data-platform/** -text
+
+# Preserve finalized PDF bytes across checkouts.
+*.pdf binary

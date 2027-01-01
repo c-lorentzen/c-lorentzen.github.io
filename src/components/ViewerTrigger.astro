@@ -1,0 +1,53 @@
+---
+interface PreviewPage {
+  src: string;
+  alt: string;
+}
+
+// For a PDF, supply the original file as src and ordered, pre-rendered page images as pages.
+type Props = {
+  title: string;
+  label: string;
+  download?: boolean;
+  class?: string;
+} & (
+  | { src: string; alt: string; pages?: never }
+  | { src: string; pages: [PreviewPage, ...PreviewPage[]]; alt?: never }
+);
+
+const { title, label, src, download = true, pages, alt, class: className } = Astro.props;
+const previews = pages ?? [{ src, alt }];
+---
+
+<button
+  type="button"
+  class:list={["viewer-trigger", className]}
+  aria-haspopup="dialog"
+  aria-controls="document-viewer"
+  aria-label={label}
+  data-viewer-pages={JSON.stringify(previews)}
+  data-viewer-title={title}
+  data-viewer-download={download ? src : undefined}
+>
+  <slot>{label}</slot>
+</button>
+
+<style>
+  button:not(.button) {
+    display: block;
+    max-width: 100%;
+    min-height: 44px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--color-accent);
+    font: 600 0.9375rem/1.4 var(--font-sans);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  button:not(.button):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

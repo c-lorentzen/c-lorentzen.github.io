@@ -27,12 +27,12 @@ const figures = '/projects/cloud-storage-cost-modeling/';
       and varied the share of stored data retrieved each month.
     </p>
     <nav aria-label="Cloud storage project resources">
-      <a class="button primary" href={repo}>GitHub repository</a>
-      <a href={docs + 'methodology.md'}>Methodology</a>
-      <a href={docs + 'architecture.md'}>Architecture</a>
-      <a href={docs + 'runbook.md'}>Runbook</a>
-      <a href={repo + '/tree/main/tests'}>Tests</a>
-      <a href={repo + '/tree/main/sql'}>SQL</a>
+      <a class="button primary" href={repo} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">GitHub repository <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'methodology.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Methodology <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'architecture.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Architecture <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'runbook.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Runbook <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={repo + '/tree/main/tests'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Tests <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={repo + '/tree/main/sql'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">SQL <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
     </nav>
 
     <ProjectFigure src={figures + 'composite_monthly_costs.png'} width={2669} height={1468}
@@ -82,7 +82,7 @@ const figures = '/projects/cloud-storage-cost-modeling/';
     <p>
       I used logarithms to solve for the time it takes storage to reach each threshold,
       then identified the first whole billing month when IA is strictly cheaper.
-      The <a href={docs + 'methodology.md'}>mathematical methodology</a> gives the full derivation.
+      The <a href={docs + 'methodology.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">mathematical methodology <span class="external-link-icon" aria-hidden="true">&#8599;</span></a> gives the full derivation.
     </p>
     <ProjectFigure src={figures + 'break_even_times.png'} width={2669} height={1468}
       alt="Low Access reaches break-even within the projection. Moderate Access crosses beyond month 36.">

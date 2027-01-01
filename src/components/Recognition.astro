@@ -1,7 +1,19 @@
 ---
 import CertificateViewer from './CertificateViewer.astro';
+import ViewerTrigger from './ViewerTrigger.astro';
 import excellence from '../assets/certificates/academic-excellence.webp';
 import walterTarr from '../assets/certificates/walter-tarr.webp';
+import summer2025 from '../assets/certificates/deans-list-summer-2025.png';
+import fall2025 from '../assets/certificates/deans-list-fall-2025.png';
+import spring2026 from '../assets/certificates/deans-list-spring-2026.png';
+import fall2026 from '../assets/certificates/deans-list-fall-2026-notification.png';
+
+const deansList = [
+  { term: 'Summer 2025', image: summer2025, document: 'Recognition letter excerpt', label: 'View letter' },
+  { term: 'Fall 2025', image: fall2025, document: 'Recognition letter excerpt', label: 'View letter' },
+  { term: 'Spring 2026', image: spring2026, document: 'Recognition letter excerpt', label: 'View letter' },
+  { term: 'Fall 2026', image: fall2026, document: 'Recognition notification', label: 'View notification' },
+];
 ---
 
 <section class="container" aria-labelledby="recognition-title">
@@ -19,10 +31,24 @@ import walterTarr from '../assets/certificates/walter-tarr.webp';
       <p>Santa Fe College | 2026–Present</p>
       <p>Completed Honors projects in statistical analysis and mathematical modeling using Python and MySQL.</p>
     </article>
-    <article>
-      <h4>Dean’s List — Four Semesters</h4>
-      <p>Santa Fe College</p>
-      <p>Summer 2025 · Fall 2025 · Spring 2026 · Fall 2026</p>
+    <article id="deans-list" aria-labelledby="deans-list-title" tabindex="-1">
+      <h4 id="deans-list-title">Dean’s List</h4>
+      <p>Santa Fe College | 2025–2026</p>
+      <ul class="recognition-letters">
+        {deansList.map(({ term, image, document, label }) => (
+          <li>
+            <span>{term}</span>
+            <ViewerTrigger
+              src={image.src}
+              title={`Dean’s List — ${term} · ${document}`}
+              alt={`Santa Fe College ${document.toLowerCase()} recognizing Cristhian on the Dean’s List for ${term}.`}
+              label={`${label} for ${term} Dean’s List recognition`}
+            >
+              {label}
+            </ViewerTrigger>
+          </li>
+        ))}
+      </ul>
     </article>
   </div>
   <div>
@@ -94,6 +120,22 @@ import walterTarr from '../assets/certificates/walter-tarr.webp';
     color: var(--color-secondary);
     font-size: 0.9375em;
     text-wrap: balance;
+  }
+
+  .recognition-letters {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    font-size: 0.9375em;
+  }
+
+  .recognition-letters li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1rem;
+    border-top: 1px solid var(--color-border);
   }
 
   @media (min-width: 48rem) {

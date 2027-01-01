@@ -1,4 +1,6 @@
 ---
+import ViewerTrigger from './ViewerTrigger.astro';
+
 interface Props {
   src: string;
   alt: string;
@@ -10,10 +12,10 @@ const { src, ...image } = Astro.props;
 ---
 
 <figure>
-  <a href={src}>
+  <ViewerTrigger {src} title={image.alt} alt={image.alt} label={`View full size: ${image.alt}`}>
     <img src={src} {...image} loading="lazy" />
-    View full size ↗
-  </a>
+    View full size
+  </ViewerTrigger>
   <figcaption><slot /></figcaption>
 </figure>
 

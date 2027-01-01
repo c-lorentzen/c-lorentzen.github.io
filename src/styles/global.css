@@ -99,3 +99,10 @@ a {
     scroll-behavior: auto;
   }
 }
+
+.external-link-icon {
+  display: inline-block;
+  font-size: 0.85em;
+  line-height: 1;
+  flex-shrink: 0;
+}

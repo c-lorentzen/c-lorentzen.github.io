@@ -1,0 +1,139 @@
+---
+import { contact, resume } from '../data/public-profile';
+---
+
+<section id="contact" class="container" aria-labelledby="contact-title" tabindex="-1">
+  <h2 id="contact-title">Contact</h2>
+  <div class="contact-grid">
+    <div>
+      <p>Connect with me about professional opportunities in industrial engineering, data analytics, and software development.</p>
+      <dl>
+        <dt>Location</dt>
+        <dd>{contact.location}</dd>
+        <dt>Email</dt>
+        <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+        <dt>LinkedIn</dt>
+        <dd><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">View LinkedIn profile <span class="external-link-icon" aria-hidden="true">&#8599;</span></a></dd>
+        <dt>GitHub</dt>
+        <dd><a href={contact.github} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">github.com/c-lorentzen <span class="external-link-icon" aria-hidden="true">&#8599;</span></a></dd>
+      </dl>
+    </div>
+    <article id="resume" aria-labelledby="resume-title" tabindex="-1">
+      <h3 id="resume-title">Professional Résumé</h3>
+      <p>PDF · 1 page</p>
+      <div class="actions">
+        <a class="button primary" href={resume.src} target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          View Résumé
+        </a>
+        <a class="button secondary" href={resume.src} download={resume.filename}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          Download PDF
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: clamp(2rem, 4vw, 4rem);
+    border-top: 1px solid var(--color-border);
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+  }
+
+  h2, h3, p, dl, dd {
+    margin: 0;
+  }
+
+  h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    margin-bottom: 1em;
+    padding-inline-start: 0.4em;
+    border-inline-start: 3px solid var(--color-accent);
+    font-size: clamp(1.875rem, 3vw, 2.75rem);
+    line-height: 1.15;
+  }
+
+  h3 {
+    margin-bottom: 0.65em;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+  }
+
+  p, dd {
+    color: var(--color-secondary);
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  dl {
+    display: grid;
+    gap: 0.35rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd + dt {
+    margin-top: 0.6rem;
+  }
+
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
+
+  article {
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: white;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .actions svg {
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 30rem) {
+    dl {
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: center;
+    }
+
+    dd + dt {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .contact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+</style>

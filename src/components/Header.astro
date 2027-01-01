@@ -1,5 +1,6 @@
 ---
 import Monogram from './Monogram.astro';
+import { resume } from '../data/public-profile';
 
 ---
 
@@ -19,15 +20,17 @@ import Monogram from './Monogram.astro';
       <li><a href="/#projects" aria-current={Astro.url.pathname.startsWith('/projects/') ? 'location' : undefined}>Projects</a></li>
       <li><a href="/#experience">Experience</a></li>
       <li><a href="/#education">Education</a></li>
-      <li><span role="link" aria-disabled="true" title="Coming soon">Contact</span></li>
-      <li><button class="button" disabled title="Résumé coming soon">Résumé</button></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li>
+        <a class="button secondary" href={resume.src} target="_blank" rel="noopener">Résumé</a>
+      </li>
     </ul>
   </nav>
 </header>
 
 <script>
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('#navigation a'));
-  const sections = links.flatMap(link => {
+  const sections = links.filter(link => link.hash).flatMap(link => {
     const section = document.getElementById(link.hash.slice(1));
     return section ? [{ link, section }] : [];
   });
@@ -77,12 +80,14 @@ import Monogram from './Monogram.astro';
     });
     document.addEventListener('click', (event) => {
       if (!isOpen() || !(event.target instanceof Element)) return;
+      if (event.target.closest('#document-viewer')) return;
       if (event.target.closest('a') || (!menu.contains(event.target) && !toggle.contains(event.target))) {
         close();
         if (document.activeElement === document.body) toggle.focus({ preventScroll: true });
       }
     });
     nav.addEventListener('focusout', (event) => {
+      if (document.querySelector('#document-viewer[open]')) return;
       if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) close();
     });
     matchMedia('(min-width: 60rem)').addEventListener('change', close);
@@ -149,18 +154,17 @@ import Monogram from './Monogram.astro';
     text-decoration: none;
   }
 
-  .button {
+  li :global(.button) {
     padding: 0.55em 1.15em;
     color: var(--color-secondary);
     border-color: currentColor;
   }
 
-  [aria-disabled] {
-    color: var(--color-secondary);
-    font-weight: 400;
+  li :global(.button:hover) {
+    color: var(--color-accent);
   }
 
-  ul a[aria-current], ul a:hover {
+  ul a[aria-current], ul a:not(.button):hover {
     color: var(--color-accent);
     text-decoration: underline 2px;
     text-underline-offset: 0.55em;
@@ -203,7 +207,7 @@ import Monogram from './Monogram.astro';
       text-decoration: none;
     }
 
-    .button {
+    li :global(.button) {
       margin-top: 0.5rem;
       width: 100%;
     }

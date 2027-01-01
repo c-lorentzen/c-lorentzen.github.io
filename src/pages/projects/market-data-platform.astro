@@ -36,13 +36,13 @@ const metrics = [
     </p>
     <nav aria-label="Market Data Platform project resources">
       <a class="button primary" href="#demonstration">Explore interactive demo ↓</a>
-      <a class="button secondary" href={repo}>View on GitHub</a>
-      <a href={docs + 'system-architecture.md'}>System architecture</a>
-      <a href={docs + 'database-architecture.md'}>Database architecture</a>
-      <a href={docs + 'quantitative-methodology.md'}>Quantitative methodology</a>
-      <a href={docs + 'technical-validation.md'}>Technical validation</a>
-      <a href={docs + 'architecture-decisions.md'}>Architecture decisions</a>
-      <a href={docs + 'offline-demonstration.md'}>Offline demonstration</a>
+      <a class="button secondary" href={repo} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">View on GitHub <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'system-architecture.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">System architecture <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'database-architecture.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Database architecture <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'quantitative-methodology.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Quantitative methodology <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'technical-validation.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Technical validation <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'architecture-decisions.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Architecture decisions <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+      <a href={docs + 'offline-demonstration.md'} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">Offline demonstration <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
     </nav>
     <p><strong>Stack</strong> · Python, pandas, NumPy, MySQL, optional MetaTrader 5, Matplotlib,
       mplfinance, ReportLab, unittest and SHA-256.</p>
@@ -218,7 +218,7 @@ const metrics = [
       </p>
       <p>
         The isolated installation passed <code>pip check</code>. The residual
-        advisory is <a href="https://github.com/advisories/GHSA-rr9w-vmjp-9cg9">GHSA-rr9w-vmjp-9cg9</a>.
+        advisory is <a href="https://github.com/advisories/GHSA-rr9w-vmjp-9cg9" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">GHSA-rr9w-vmjp-9cg9 <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>.
         Local execution and source distribution are conditionally accepted with
         trusted generated charts, exclusion of untrusted image processing and
         ImageMath, and patch monitoring.

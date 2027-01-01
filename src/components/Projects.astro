@@ -43,6 +43,50 @@ const projects = [
     alt: 'Monthly Infrequent Access costs fall below Standard only at 5% retrieval, starting in month 31.',
   },
 ];
+
+const academicRepository = 'https://github.com/c-lorentzen/academic-programming-projects/tree/main/';
+const academicProjects = [
+  {
+    slug: 'hurricane-tracker',
+    path: 'csharp/hurricane-tracker',
+    title: 'Hurricane Tracker',
+    stack: 'C# · Windows Forms · .NET Framework 4.7.2',
+    course: 'COP2551',
+    semester: 'Spring 2026',
+    description: 'I developed a desktop application that parses hurricane records from a text file and uses selection sort to order them by year, category, or name while keeping parallel arrays aligned. Windows Forms events control sorting and display.',
+    validation: 'Build passed. GUI execution unverified.',
+  },
+  {
+    slug: 'java-data-structures',
+    path: 'java/data-structures',
+    title: 'Java Data Structures',
+    stack: 'Java · Java Collections · JUnit 5',
+    course: 'COP2552',
+    semester: 'Summer 2026',
+    description: 'I implemented producer and consumer classes using ArrayList, LinkedList, queues, and stacks. Additional exercises cover palindrome detection and Hashtable-based phone directory and keyword lookup.',
+    validation: 'Compilation and three functional checks passed.',
+  },
+  {
+    slug: 'java-image-processing',
+    path: 'java/image-processing',
+    title: 'Java Image Processing',
+    stack: 'Java · Swing · Georgia Tech picture library',
+    course: 'COP2552',
+    semester: 'Summer 2026',
+    description: 'I implemented image filters using two-dimensional pixel arrays, nested loops, and RGB channel manipulation. The filters include grayscale, negative, sunset, mirroring, blur, and blue removal.',
+    validation: 'Compilation and pixel manipulation check passed.',
+  },
+  {
+    slug: 'burger-town',
+    path: 'javascript/burger-town',
+    title: 'Burger Town',
+    stack: 'JavaScript · HTML · CSS',
+    course: 'COP2822',
+    semester: 'Spring 2026',
+    description: 'I developed JavaScript menu-item and order classes for a restaurant ordering exercise. DOM event handlers read form selections, apply default options, and update or clear the order display.',
+    validation: 'Syntax and simulated order functionality checks passed.',
+  },
+];
 ---
 
 <section id="projects" aria-labelledby="projects-title" tabindex="-1">
@@ -61,7 +105,7 @@ const projects = [
             aria-label={'Read case study: ' + title}>Read case study →</a>
           <a class={repository ? 'button secondary' : undefined}
             href={repository ?? 'https://github.com/c-lorentzen/' + slug}
-            aria-label={'GitHub repository: ' + title}>{repository ? 'View on GitHub' : 'GitHub repository'}</a>
+            aria-label={'GitHub repository: ' + title} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">{repository ? 'View on GitHub' : 'GitHub repository'} <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
         </div>
         <img src={'/projects/' + slug + '/' + cover} {width} {height} {alt} loading="lazy" />
       </article>
@@ -72,17 +116,42 @@ const projects = [
 <section id="academic-projects" class="academic-projects" aria-labelledby="academic-projects-title" tabindex="-1">
   <div class="container">
     <h2 id="academic-projects-title">Selected Academic Projects</h2>
-    <article class="academic-card" aria-labelledby="securepass-manager">
-      <div>
-        <strong>Python · Flask · SQLite · Cryptography · pytest</strong>
-        <h3 id="securepass-manager">SecurePass Manager</h3>
-        <p class="academic-context">Santa Fe College · Summer 2026 · Collaborative coursework</p>
-        <p>A Flask-based credential management application developed as part of a six-person software development team. My contributions focused on registration, database development, credential management, application integration, and automated testing.</p>
-        <a class="button secondary" href="/projects/securepass-manager/" aria-label="Read case study: SecurePass Manager">Read case study →</a>
-        <a href="https://github.com/c-lorentzen/securepass-manager" aria-label="GitHub repository: SecurePass Manager (access may be restricted)">GitHub repository</a>
-        <small class="repository-access">Access may be restricted.</small>
-      </div>
-    </article>
+    <div class="academic-list">
+      <details class="academic-card academic-card-emphasis">
+        <summary>
+          <span class="academic-summary">
+            <span id="securepass-manager" class="academic-title">SecurePass Manager</span>
+            <strong>Python · Flask · SQLite · Cryptography · pytest</strong>
+          </span>
+        </summary>
+        <div class="academic-content">
+          <p class="academic-context">Santa Fe College · Summer 2026 · Collaborative coursework</p>
+          <p>A Flask-based credential management application developed as part of a six-person software development team. My contributions focused on registration, database development, credential management, application integration, and automated testing.</p>
+          <a class="button secondary" href="/projects/securepass-manager/" aria-label="Read case study: SecurePass Manager">Read case study →</a>
+          <a href="https://github.com/c-lorentzen/securepass-manager" aria-label="GitHub repository: SecurePass Manager (access may be restricted)" target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">GitHub repository <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+          <small class="repository-access">Access may be restricted.</small>
+        </div>
+      </details>
+      {academicProjects.map(({ slug, path, title, stack, course, semester, description, validation }) => (
+        <details class="academic-card">
+          <summary>
+            <span class="academic-summary">
+              <span id={slug} class="academic-title">{title}</span>
+              <strong>{stack}</strong>
+            </span>
+          </summary>
+          <div class="academic-content">
+            <p class="academic-context">Santa Fe College · {course} · {semester}</p>
+            <p>{description}</p>
+            <p class="academic-context">Local verification: {validation}</p>
+            <a href={academicRepository + path} aria-label={'GitHub repository: ' + title} target="_blank" rel="noopener noreferrer" aria-describedby="external-link-description">GitHub repository <span class="external-link-icon" aria-hidden="true">&#8599;</span></a>
+            <p class="academic-publication-note">
+              Verification results apply to the complete local coursework. The public versions of these four projects exclude certain instructor-provided materials, datasets, libraries, or assets.
+            </p>
+          </div>
+        </details>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -153,17 +222,89 @@ const projects = [
   }
 
   .academic-card {
-    display: block;
-    max-width: 58rem;
-    padding: clamp(1rem, 2vw, 1.75rem);
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    color: var(--color-secondary);
   }
 
-  .academic-card h3 {
-    font-size: clamp(1.25rem, 2vw, 1.625rem);
+  .academic-card-emphasis {
+    border-inline-start: 3px solid var(--color-accent);
   }
 
-  .academic-card p {
+  .academic-card summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: clamp(0.75rem, 1.5vw, 1rem);
+    list-style: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+  }
+
+  .academic-card summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .academic-card summary::after {
+    content: "";
+    flex: 0 0 0.55rem;
+    height: 0.55rem;
+    border-inline-end: 2px solid var(--color-accent);
+    border-block-end: 2px solid var(--color-accent);
+    transform: rotate(45deg);
+    margin-inline-end: 0.2rem;
+  }
+
+  .academic-card[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .academic-card summary:focus-visible {
+    outline-offset: -0.1875rem;
+  }
+
+  .academic-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 1.25rem;
+    min-width: 0;
+  }
+
+  .academic-title {
+    color: var(--color-text);
+    font: 750 clamp(1.125rem, 1.6vw, 1.375rem)/1.25 var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .academic-summary strong {
+    font-size: 0.875rem;
+  }
+
+  .academic-content {
+    padding: 0.5rem clamp(0.75rem, 1.5vw, 1rem) 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .academic-content p {
     margin-block: 0.5rem;
+  }
+
+  .academic-list {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 58rem;
+  }
+
+  .academic-publication-note {
+    max-width: 58rem;
+    margin: 1rem 0 0;
+    color: var(--color-secondary);
+    font-size: 0.9375rem;
   }
 
   .academic-context {

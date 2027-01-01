@@ -133,6 +133,12 @@ out
 .nuxt
 dist
 
+# Private Dean's List supporting documents (stored outside the repository)
+/src/assets/certificates/Dean’s List - Fall 2025.pdf
+/src/assets/certificates/Fall 2026 - Dean's list.png
+/src/assets/certificates/Spring 2026 - Dean’s List.pdf
+/src/assets/certificates/Summer 2025 - Dean's list.pdf
+
 # Gatsby files
 .cache/
 # Comment in the public line in if your project uses Gatsby and not Next.js
