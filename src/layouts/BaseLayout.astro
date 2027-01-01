@@ -31,6 +31,19 @@ const { title, description } = Astro.props;
     <main>
       <slot />
     </main>
+    <footer class="container analytics-disclosure">
+      <small>This site uses Cloudflare Web Analytics to measure aggregate traffic and performance without cookies or individual visitor tracking.</small>
+    </footer>
     <DocumentViewer />
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b2eef235639e4f0b8d7935d5b0b2523e"}'></script>
+    )}
   </body>
 </html>
+
+<style>
+  .analytics-disclosure {
+    padding-block: 1rem;
+    color: var(--color-secondary);
+  }
+</style>
